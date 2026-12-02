@@ -165,3 +165,24 @@ img,video,canvas{display:block;max-width:100%}
 
 /* phones: no blur/filters on moving layers (GPU-heavy on iOS) */
 @media (max-width:900px){.step{filter:none!important}.mist-v{filter:none;opacity:.55}.w>span{will-change:auto}}
+
+/* ===== phone layout (phone.js adds the classes): plain scrolling, videos instead of scrubbed canvas/WebGL ===== */
+.film--phone{height:auto}
+.film--phone .film__stage{position:relative;height:auto;background:var(--ink)}
+.film--phone .film__canvas,.film--phone .film__shade,.film--phone .film__bar,.film--phone .film__count,.film--phone .film__hint,.film--phone .film__load{display:none}
+.film--phone .film__scenes{position:relative;inset:auto}
+.film--phone .film-scene{position:relative;inset:auto;min-height:100svh;opacity:1;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:0 var(--pad) 72px;pointer-events:auto}
+.fs-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.film--phone .film-scene::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(13,9,6,.88),rgba(13,9,6,.25) 55%,transparent 70%),linear-gradient(180deg,rgba(13,9,6,.55),transparent 22%)}
+.film--phone .film-scene .w>span{transform:none}
+.film--phone .film-scene>.kicker,.film--phone .film-scene>h2,.film--phone .film-scene>p,.film--phone .film-scene>.btn{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.film--phone .film-scene>h2{transition-delay:.12s}.film--phone .film-scene>p,.film--phone .film-scene>.btn{transition-delay:.26s}
+.film--phone .film-scene.in>*{opacity:1;transform:none}
+.cup--phone{height:auto}
+.cup--phone .cup-stick{position:relative;height:auto;overflow:visible;padding:80px 0 56px}
+.cup--phone #cupC,.cup--phone .cup-poster,.cup--phone .rail,.cup--phone .cup-bg,.cup--phone .cup-glow,.cup--phone .cup-drag{display:none}
+.cup-v{display:block;width:100%;aspect-ratio:780/600;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.cup--phone .cup-txt{position:relative;inset:auto;transform:none;width:auto;padding:0 var(--pad);margin-top:4px}
+.cup--phone .steps{height:auto;margin-top:14px}
+.cup--phone .step{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;padding:22px 0;border-top:1px solid rgba(243,231,211,.12)}
+.cup--phone .step h2{font-size:clamp(40px,12vw,60px)}

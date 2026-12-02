@@ -77,10 +77,11 @@ function showCat(i){
 }
 MENU.forEach((c,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=c.k;b.addEventListener('click',()=>showCat(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:MENU.length-1))%MENU.length;showCat(n);$$('.tab',tabs)[n].focus()}});tabs.appendChild(b)});
 showCat(0);
+if(pvs[0])new IntersectionObserver(es=>pvs.forEach(v=>{if(!es[0].isIntersecting)v.pause();else if(v.classList.contains('on'))v.play().catch(()=>{})})).observe(pvs[0].parentNode);   // menu preview: only while on screen
 
 /* ---------- lazy videos (cards, mist) ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVid(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
-$$('.card video').forEach(v=>io.observe(v));
+$$('.card video').forEach(v=>{if(small){v.poster=v.dataset.poster}else io.observe(v)});   // phones: stills, not four decoders
 const mv=$('#mistV');mv.dataset.src='assets/mist';mv.dataset.poster='assets/mist-poster.webp';io.observe(mv);
 const hio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?hv.play().catch(()=>{}):hv.pause()));hio.observe(hv);
 
@@ -126,12 +127,12 @@ function setup(){
  if(!hasGsap||reduce){document.body.classList.remove('is-loading');return}
  otherSplits.forEach(sp=>gsap.from(sp,{yPercent:110,duration:1.2,stagger:.07,ease:'power4.out',scrollTrigger:{trigger:sp[0].closest('h2'),start:'top 85%'}}));
  $$('.eyebrow').forEach(e=>gsap.from(e,{opacity:0,y:14,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%'}}));
- // hero parallax
- gsap.to('.hero-v',{yPercent:12,scale:1.14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.to('.hero-in',{yPercent:-8,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'center top',end:'bottom top',scrub:true}});
+ // hero parallax (desktop)
+ if(!small)gsap.to('.hero-v',{yPercent:12,scale:1.14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ if(!small)gsap.to('.hero-in',{yPercent:-8,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'center top',end:'bottom top',scrub:true}});
  // cup progress
  const steps=$$('.step'),railF=$('#railF'),no=$('#stepNo');let cur=-1;
- ScrollTrigger.create({trigger:'.cup',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
+ if(!small)ScrollTrigger.create({trigger:'.cup',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
   const p=s.progress;window.__cupP=p;railF.style.width=(p*100)+'%';
   const i=Math.min(3,Math.floor(p*4));if(i!==cur){cur=i;steps.forEach((x,j)=>x.classList.toggle('on',j===i));no.textContent='0'+(i+1)+' / 04'}}});
  gsap.from('.cup-bg',{xPercent:20,opacity:0,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:'.cup',start:'top 60%'}});

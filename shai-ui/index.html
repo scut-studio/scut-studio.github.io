@@ -211,7 +211,8 @@
 <script src="vendor/lenis.min.js"></script>
 <script src="app.js"></script>
 <script type="module" src="cup.js"></script>
+<script src="phone.js"></script>
 <script src="film.js"></script>
-<script>Film.init({root:'#film',desktop:{dir:'frames/d/',count:150,ext:'webp'},mobile:{dir:'frames/m/',count:100,ext:'webp'},poster:'frames/poster.webp',fallbackVideo:'frames/fallback-m.mp4',scrollVh:{desktop:600,mobile:450}});window.ScrollTrigger&&requestAnimationFrame(()=>ScrollTrigger.refresh());</script>
+<script>if(!document.documentElement.classList.contains('is-phone'))Film.init({root:'#film',desktop:{dir:'frames/d/',count:150,ext:'webp'},mobile:{dir:'frames/m/',count:100,ext:'webp'},poster:'frames/poster.webp',fallbackVideo:'frames/fallback-m.mp4',scrollVh:{desktop:600,mobile:450}});window.ScrollTrigger&&requestAnimationFrame(()=>ScrollTrigger.refresh());</script>
 </body>
 </html>
