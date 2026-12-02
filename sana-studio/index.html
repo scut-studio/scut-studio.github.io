@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#0f2b2d">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Сана — женская студия пилатеса и йоги в Алматы"><meta property="og:description" content="Сана — женская студия в Алматы: пилатес на реформерах, йога, барре, стретчинг. Расписание на неделю, абонементы, запись в WhatsApp. Демо-сайт для портфолио, студия вымышленная."><meta property="og:image" content="https://tmiras257-lgtm.github.io/web-portfolio/sana-studio/screenshot.png"><meta property="og:url" content="https://tmiras257-lgtm.github.io/web-portfolio/sana-studio/"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="preload" href="fonts/Onest-cyrillic-8faa2f.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#0f2b2d;--bg2:#143538;--ink:#fdf1e6;--muted:#a9c2bf;--acc:#ff6f4e;--onacc:#1b0d08;--acc2:#ff9b7d;--gold:#ffc8a0;--line:rgba(253,241,230,.16);--card:#17393cd9;--hdr:#0f2b2dc0;--hf:'Onest';--bf:'Onest'}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -255,8 +255,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 </main>
 <a class="fab" id="fab" href="#" data-wa="Здравствуйте! Хочу записаться на пробное занятие в студию «Сана»">Записаться в WhatsApp</a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 /* schedule data: [time, class, coach, level, spots left] */
 const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -318,7 +318,7 @@ function mapSVG(id,o){document.getElementById(id).innerHTML=`<svg viewBox="0 0 4
 
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from './vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mobile=innerWidth<800;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=document.getElementById('gl');

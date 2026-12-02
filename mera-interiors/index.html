@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#e8e5de">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="МЕРА — студия интерьеров в Алматы"><meta property="og:description" content="Квартира по вашей мерке: дизайн, ремонт под ключ, фиксированная цена."><meta property="og:image" content="https://tmiras257-lgtm.github.io/web-portfolio/mera-interiors/screenshot.png"><meta property="og:url" content="https://tmiras257-lgtm.github.io/web-portfolio/mera-interiors/"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+
+<link rel="preload" href="fonts/Geologica-cyrillic-189ca8.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#e8e5de;--paper:#f6f4ef;--ink:#14181a;--acc:#2447ff;--onacc:#fff;--muted:#4d5558;--line:rgba(20,24,26,.2);--hf:'Geologica',system-ui,sans-serif;--bf:'Geologica',system-ui,sans-serif;--mf:'IBM Plex Mono',ui-monospace,monospace}
 /* kit.css - shared mobile-first base for demo sites. Sites define --bg --ink --acc --muted --line and fonts --hf --bf */
@@ -240,8 +240,8 @@ footer .mega{font:700 clamp(90px,30vw,380px)/.85 var(--hf);letter-spacing:-.04em
  <p class="attr">3D-модель «Sheen Chair» — Eric Chadwick / Wayfair, Khronos glTF Sample Assets, CC0. HDRI «Studio Small 09» — Sergej Majboroda, Poly Haven, CC0.</p>
 </div></footer>
 <div class="wa-float"><a data-wa="Здравствуйте! Хочу консультацию по дизайну интерьера в студии «МЕРА»" href="#">Консультация в WhatsApp</a></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 /* kit.js - tiny helpers. window.KIT = {WA, wa(text), reveal(), stickyCta(heroEl), counters(), reduced} */
 (function(){
@@ -316,7 +316,7 @@ function calc(){chips();var a=+$('#area').value;$('#ao').textContent=a+' м²';v
 ['area','o1','o2'].forEach(function(id){$('#'+id).addEventListener('input',calc)});calc();
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"./vendor/cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const st=document.getElementById('vstage'),cv=document.getElementById('chair3d'),bx=document.getElementById('viewer');let started=false;
 async function go(){if(started)return;started=true;st.classList.add('auto');

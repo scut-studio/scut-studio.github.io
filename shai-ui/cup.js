@@ -3,7 +3,13 @@ const stage=document.querySelector('.cup-stick'),canvas=document.getElementById(
 const small=matchMedia('(max-width:900px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let started=false;
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();boot()}},{rootMargin:'1600px 0px'});
+// v2: don't fight the hero for CPU/network. Boot the 1.2 MB cup when it is near AND the page is "warm":
+// first scroll/touch/key, or 2.5 s after load, whichever comes first.
+let warm=false;const warmUp=()=>{if(warm)return;warm=true;tryBoot()};
+['scroll','pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,warmUp,{once:true,passive:true}));
+(document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))).then(()=>setTimeout(warmUp,2500));
+let near=false;function tryBoot(){if(near&&warm&&!started){started=true;io.disconnect();boot()}}
+const io=new IntersectionObserver(es=>{near=es[0].isIntersecting;tryBoot()},{rootMargin:'1600px 0px'});
 io.observe(document.querySelector('.cup'));
 
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};

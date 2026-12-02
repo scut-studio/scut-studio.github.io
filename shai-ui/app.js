@@ -155,12 +155,27 @@ function intro(){
  if(shown)return;shown=true;
  const done=()=>{pre.remove();document.body.classList.remove('is-loading');setup();window.ScrollTrigger&&ScrollTrigger.refresh()};
  if(!hasGsap||reduce){done();return}
- gsap.set(heroW,{yPercent:115});gsap.set(['.hero .eyebrow','.hero-p','.hero-cta','.hero-foot','.nav'],{opacity:0,y:20});
+ gsap.set(heroW,{yPercent:115});
+ const navRest=['.nav .logo-mark','.nav .links','.nav .btn','.nav .burger'];
+ gsap.set(['.hero .eyebrow','.hero-p','.hero-cta','.hero-foot',...navRest],{opacity:0,y:20});
+ // FLIP (playbook 2026-12-01, приём 1): clone the big preloader name, fly it into the logo text
+ const from=$('.pre-name'),logoTxt=$('.nav .logo span:last-child');let fly=null;
+ if(from&&logoTxt){const a=from.getBoundingClientRect(),b=logoTxt.getBoundingClientRect(),cs=getComputedStyle(logoTxt);
+  fly=from.cloneNode(true);fly.setAttribute('aria-hidden','true');
+  Object.assign(fly.style,{position:'fixed',left:b.left+'px',top:b.top+'px',margin:0,zIndex:101,pointerEvents:'none',transformOrigin:'0 0',
+   font:cs.font,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,color:getComputedStyle(from).color,whiteSpace:'nowrap'});
+  document.body.appendChild(fly);
+  const f=fly.getBoundingClientRect();                       // Last (small, at the logo)
+  const k=a.width/f.width;gsap.set(fly,{x:a.left-f.left,y:a.top-f.top+(a.height-f.height*k)/2,scale:k}); // Invert (width ratio: logo weight differs, height ratio made the word jump)
+  from.style.visibility='hidden';logoTxt.style.opacity=0;
+ }
  gsap.timeline({defaults:{ease:'power4.inOut'}})
-  .to('.pre-in',{y:-30,opacity:0,duration:.6,ease:'power2.in'})
-  .to(pre,{yPercent:-100,duration:1,onComplete:()=>{pre.remove();document.body.classList.remove('is-loading');setup()}},'-=.1')
+  .to(['.pre-k','.pre-n'],{y:-30,opacity:0,duration:.6,ease:'power2.in'})
+  .to(fly||{},{x:0,y:0,scale:1,color:getComputedStyle(logoTxt||document.body).color,duration:1.2,ease:'expo.inOut',
+     },'<')   // clone stays on top until the curtain is gone (the real logo is still under it)                // Play
+  .to(pre,{yPercent:-100,duration:1,onComplete:()=>{if(logoTxt)logoTxt.style.opacity='';fly&&fly.remove();pre.remove();document.body.classList.remove('is-loading');setup()}},'-=.1')
   .to(heroW,{yPercent:0,duration:1.3,stagger:.1,ease:'power4.out'},'-=.55')
-  .to(['.hero .eyebrow','.hero-p','.hero-cta','.hero-foot','.nav'],{opacity:1,y:0,duration:1,stagger:.08,ease:'power3.out'},'-=.9');
+  .to(['.hero .eyebrow','.hero-p','.hero-cta','.hero-foot',...navRest],{opacity:1,y:0,duration:1,stagger:.08,ease:'power3.out'},'-=.9');
 }
 let pv=0;const target=()=>{let t=40;if(document.fonts&&document.fonts.status==='loaded')t+=20;if(hv.readyState>=3)t+=40;return t};
 const tick=setInterval(()=>{const t=target();pv+=Math.max(1,(t-pv)*.12);if(pv>=99.5||(t>=100&&pv>=98)){pv=100}

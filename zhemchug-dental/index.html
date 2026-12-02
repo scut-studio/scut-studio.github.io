@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#eaf4fb">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Жемчуг — стоматология в Алматы"><meta property="og:description" content="Стоматология «Жемчуг» в Алматы: лечение без боли, имплантация, виниры, отбеливание. Первая консультация бесплатно. Демо-сайт для портфолио, клиника вымышленная."><meta property="og:image" content="https://tmiras257-lgtm.github.io/web-portfolio/zhemchug-dental/screenshot.png"><meta property="og:url" content="https://tmiras257-lgtm.github.io/web-portfolio/zhemchug-dental/"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+<link rel="preload" href="fonts/GolosText-cyrillic-721d01.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#eaf4fb;--bg2:#f7fbff;--ink:#0b2742;--muted:#47637b;--acc:#1a6fd0;--acc2:#1a6fd0;--gold:#1aa59a;--line:rgba(11,39,66,.13);--card:#ffffffd9;--hdr:#f7fbffc4;--hf:'Unbounded';--bf:'Golos Text'}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -239,8 +239,8 @@ footer{padding:30px 20px 100px;color:var(--muted);font-size:13px;text-align:cent
 </main>
 <a class="fab" id="fab" href="#" data-wa="Здравствуйте! Хочу записаться на консультацию в «Жемчуг»">Записаться в WhatsApp</a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 /* illustrations: procedural smiles / avatars (no photos) */
 function smile(c,bg,gum){return `<rect width="400" height="250" fill="${bg}"/><circle cx="330" cy="50" r="70" fill="#fff" opacity=".25"/><path d="M60 100 Q200 60 340 100 Q330 215 200 225 Q70 215 60 100Z" fill="${gum}"/><path d="M80 110 Q200 80 320 110 Q312 190 200 198 Q88 190 80 110Z" fill="#6b1f2c" opacity=".35"/>${[0,1,2,3,4,5,6,7].map(k=>{const x=96+k*26.5,t=k<4?k:7-k;const h=44+(t===0?-8:t===1?2:t===2?10:16);return `<rect x="${x}" y="${96+(3-t)*2.5+Math.abs(k-3.5)*5}" width="25" height="${h}" rx="9" fill="${c}"/>`}).join('')}`}
@@ -275,7 +275,7 @@ function mapSVG(id,o){document.getElementById(id).innerHTML=`<svg viewBox="0 0 4
 
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from './vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mobile=innerWidth<800;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=document.getElementById('gl');
