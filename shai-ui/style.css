@@ -162,3 +162,6 @@ img,video,canvas{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.marq-t{animation:none}}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* phones: no blur/filters on moving layers (GPU-heavy on iOS) */
+@media (max-width:900px){.step{filter:none!important}.mist-v{filter:none;opacity:.55}.w>span{will-change:auto}}

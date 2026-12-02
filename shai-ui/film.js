@@ -94,16 +94,18 @@
       var dpr = Math.min(global.devicePixelRatio || 1, 2);
       var r = stage.getBoundingClientRect();
       W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
-      var max = setName === 'mobile' ? 1080 : 1920;           // never paint more pixels than frames carry
+      var max = setName === 'mobile' ? (cfg.mobile.maxW || 640) : 1920;   // never paint more pixels than frames carry
       if (W > max) { H = Math.round(H * max / W); W = max; }
-      canvas.width = W; canvas.height = H; dirty = true; vh = global.innerHeight;
+      vh = global.innerHeight;
+      if (canvas.width === W && canvas.height === H) return;  // iOS toolbar show/hide: keep the canvas, no realloc
+      canvas.width = W; canvas.height = H; dirty = true;
     }
 
     /* ---------- frame loader ---------- */
     var frames = [], loadedFlag = [], queue = [], inflight = 0, gen = 0, MAXC = 4, dirty = true;
     function src(i) { var s = cfg[setName]; return s.dir + pad(i + 1, s.pad || 4) + '.' + (s.ext || 'webp'); }
     function startLoading() {
-      gen++; var my = gen; frames = []; loadedFlag = []; S.loaded = 0;
+      gen++; var my = gen; frames = []; loadedFlag = []; S.loaded = 0; bmpReset();
       var n = cfg[setName].count; S.total = n; queue = [];
       if (mode !== 'scrub') return;
       var coarse = Math.max(2, Math.round(n / 12)), seen = {};
@@ -131,7 +133,7 @@
             if (loadEl) loadEl.style.transform = 'scaleX(' + (S.loaded / S.total) + ')';
             if (S.loaded === S.total) root.classList.add('film--ready');
             if (S.loaded === 1) root.classList.add('film--first');
-            dirty = true; pump(my);
+            dirty = true; request(); pump(my);
           };
           img.onerror = function () {
             if (my !== gen) return; inflight--;
@@ -147,6 +149,26 @@
       gen++; mode = S.mode = 'static'; root.classList.remove('film--scrub'); root.classList.add('film--static');
       canvas.style.display = 'none'; setHeight(); scenes.forEach(function (s) { s.el.style.cssText = ''; s.el.inert = false; });
     }
+    /* mobile: keep a small window of pre-decoded bitmaps around the playhead, so painting never decodes */
+    var useBmp = false, bmps = {}, pend = {}, BW = 10, KEEP = 22;
+    function bmpReset() { for (var k in bmps) if (bmps[k].close) bmps[k].close(); bmps = {}; pend = {};
+      useBmp = setName === 'mobile' && typeof global.createImageBitmap === 'function'; }
+    function warm(c) {
+      if (!useBmp) return; var n = cfg[setName].count, my = gen;
+      for (var d = 0; d <= BW; d++) [c + d, c - d].forEach(function (i) {
+        if (i < 0 || i >= n || bmps[i] || pend[i] || !loadedFlag[i]) return; pend[i] = 1;
+        global.createImageBitmap(frames[i]).then(function (b) {
+          delete pend[i]; if (my !== gen) { b.close && b.close(); return; }
+          bmps[i] = b; dirty = true; request();
+        }, function () { delete pend[i]; });
+      });
+      for (var k in bmps) if (Math.abs(k - c) > KEEP) { bmps[k].close && bmps[k].close(); delete bmps[k]; }
+    }
+    function nearestBmp(i) {
+      var n = cfg[setName].count;
+      for (var d = 0; d < n; d++) { if (bmps[i - d]) return i - d; if (bmps[i + d]) return i + d; }
+      return -1;
+    }
     function nearest(i) {                                    // closest loaded frame (scrub works while still loading)
       var n = frames.length ? cfg[setName].count : 0;
       for (var d = 0; d < n; d++) {
@@ -158,7 +180,7 @@
 
     /* ---------- painting ---------- */
     function drawImg(img, alpha) {
-      var iw = img.naturalWidth, ih = img.naturalHeight; if (!iw) return;
+      var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw) return;
       var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
       var fx = cfg.focus[0], fy = cfg.focus[1];
       ctx.globalAlpha = alpha;
@@ -166,6 +188,14 @@
     }
     function paint(f) {
       var n = cfg[setName].count, a = clamp(Math.floor(f), 0, n - 1), t = f - a, b = Math.min(a + 1, n - 1);
+      if (useBmp) {
+        var ja = nearestBmp(a);
+        if (ja >= 0) {
+          drawImg(bmps[ja], 1);
+          if (t > 0.02 && b !== a && bmps[b] && b !== ja) drawImg(bmps[b], t);
+          ctx.globalAlpha = 1; return;
+        }
+      }
       var ia = nearest(a); if (ia < 0) return;
       drawImg(frames[ia], 1);
       if (t > 0.02 && b !== a) {                              // cross-blend with the next frame: 120 frames feel like 24 fps
@@ -207,6 +237,7 @@
       S.progress = S.target; S.frame = S.cur;
       if (bar) bar.style.transform = 'scaleY(' + S.target + ')';
       layoutScenes(S.target);
+      if (mode === 'scrub') warm(Math.round(S.cur));
       if (mode === 'scrub' && (dirty || Math.abs(d) > 0.003)) { paint(S.cur); dirty = false; }
       if (cfg.onProgress) cfg.onProgress(S.target, S.cur);
       root.classList.toggle('film--started', S.target > 0.015);

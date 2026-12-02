@@ -46,7 +46,9 @@ const WA='77000000000';
 
 /* ---------- smooth scroll ---------- */
 let lenis=null;
-if(window.Lenis&&!reduce){
+const touch=matchMedia('(pointer:coarse)').matches;
+if(hasGsap)ScrollTrigger.config({ignoreMobileResize:true});
+if(window.Lenis&&!reduce&&!touch){   // phones: native iOS/Android momentum scroll is smoother than Lenis
  lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
  if(hasGsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
  else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}

@@ -1,7 +1,7 @@
 /* scroll-film v1.0 — layout for the scrubbed film. Theme via CSS variables on .film */
 .film{--fg:#fff;--accent:#ffb84d;--shade:rgba(5,8,14,.55);--font-display:'Inter Tight','Helvetica Neue',Arial,sans-serif;
   position:relative;height:var(--film-h,600vh);background:#0a0d12;color:var(--fg)}
-.film__stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
+.film__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   background:#0a0d12 var(--poster) center/cover no-repeat}
 .film__canvas,.film__video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .film__shade{position:absolute;inset:0;pointer-events:none;

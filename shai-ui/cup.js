@@ -18,7 +18,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 async function boot(){
  const [THREE,{GLTFLoader},{MeshoptDecoder},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/environments/RoomEnvironment.js')]);
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
- renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.35:2));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();
  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
@@ -61,7 +61,8 @@ async function boot(){
 
  let w=0,h=0;
  function resize(){
-  w=stage.clientWidth;h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const nw=stage.clientWidth,nh=stage.clientHeight;if(nw===w&&nh===h)return;   // iOS toolbar: no realloc
+  w=nw;h=nh;renderer.setSize(w,h,false);camera.aspect=w/h;
   if(small)camera.setViewOffset(w,h,0,h*.15,w,h);else camera.setViewOffset(w,h,-w*.2,0,w,h);
   camera.updateProjectionMatrix();
  }
@@ -81,6 +82,7 @@ async function boot(){
  const col0=new THREE.Color(0xc07e24),col1=new THREE.Color(0x5a2205);
  function frame(now){
   requestAnimationFrame(frame);if(!vis||!ready)return;
+  if(small&&now-prev<30)return;                       // phones: ~30 fps is plenty for a slow turntable, halves GPU load
   const dt=Math.min(.05,(now-prev)/1000);prev=now;
   const tp=window.__cupP||0;P+=(tp-P)*Math.min(1,dt*5);
   if(!down){drag+=vx;vx*=.94}
