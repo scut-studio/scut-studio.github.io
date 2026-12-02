@@ -3,6 +3,8 @@ const stage=document.querySelector('.cup-stick'),canvas=document.getElementById(
 const small=matchMedia('(max-width:900px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let started=false;
+const SEQ=small&&!/[?&]cup3d/.test(location.search);
+const SEQN=150;
 // v2: don't fight the hero for CPU/network. Boot the 1.2 MB cup when it is near AND the page is "warm":
 // first scroll/touch/key, or 2.5 s after load, whichever comes first.
 let warm=false;const warmUp=()=>{if(warm)return;warm=true;tryBoot()};
@@ -10,7 +12,43 @@ let warm=false;const warmUp=()=>{if(warm)return;warm=true;tryBoot()};
 (document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))).then(()=>setTimeout(warmUp,2500));
 let near=false;function tryBoot(){if(near&&warm&&!started){started=true;io.disconnect();boot()}}
 const io=new IntersectionObserver(es=>{near=es[0].isIntersecting;tryBoot()},{rootMargin:'1600px 0px'});
-io.observe(document.querySelector('.cup'));
+if(!SEQ)io.observe(document.querySelector('.cup'));else seqBoot();
+
+/* ---------- phones: scroll-scrubbed pre-rendered turntable (cup/m/0001.webp…) ---------- */
+function seqBoot(){
+ const ctx=canvas.getContext('2d');let meta=null,imgs=[],ok=[],bm={},pend={},P=0,vis=false,dirty=true,raf=0,started2=false;
+ const pad=n=>String(n).padStart(4,'0');
+ function size(){const d=Math.min(devicePixelRatio||1,2),W=Math.round(stage.clientWidth*d),H=Math.round(stage.clientHeight*d);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;dirty=true}}
+ function load(){if(started2)return;started2=true;
+  fetch('cup/m/meta.json').then(r=>r.json()).then(m=>{meta=m;
+   const order=[];for(let i=0;i<SEQN;i+=8)order.push(i);for(let i=0;i<SEQN;i++)if(i%8)order.push(i);
+   let q=0;const next=()=>{if(q>=order.length)return;const i=order[q++];const im=new Image();im.decoding='async';
+    im.onload=()=>{imgs[i]=im;ok[i]=1;if(!stage.classList.contains('cup-ready')){stage.classList.add('cup-ready')}dirty=true;req();next()};im.onerror=next;im.src='cup/m/'+pad(i+1)+'.webp'};
+   next();next();next()})}
+ function near(i,set){for(let d=0;d<SEQN;d++){if(set[i-d])return i-d;if(set[i+d])return i+d}return -1}
+ function warm(c){if(typeof createImageBitmap!=='function')return;
+  for(let d=0;d<=8;d++)[c+d,c-d].forEach(i=>{if(i<0||i>=SEQN||bm[i]||pend[i]||!ok[i])return;pend[i]=1;
+   createImageBitmap(imgs[i]).then(b=>{delete pend[i];bm[i]=b;dirty=true;req()},()=>{delete pend[i]})});
+  for(const k in bm)if(Math.abs(k-c)>18){bm[k].close&&bm[k].close();delete bm[k]}}
+ function draw(src,a){
+  const W=canvas.width,H=canvas.height,k=W/meta.w;      // frames were rendered on a meta.w x meta.h stage: scale by width, keep vertical centre
+  const dw=meta.bw*k,dh=meta.bh*k,x=meta.bx*k,y=(meta.by+meta.bh/2)/meta.h*H-dh/2;
+  ctx.globalAlpha=a;ctx.drawImage(src,x,y,dw,dh)}
+ function tick(){raf=0;if(!meta)return;
+  const tp=window.__cupP||0,d=tp-P;P=Math.abs(d)<.0005?tp:P+d*.18;
+  const a=Math.round(P*(SEQN-1));warm(a);   // nearest frame, no cross-blend (a turning handle would ghost)
+  const ia=near(a,bm);
+  if(dirty||Math.abs(d)>.0005){ctx.clearRect(0,0,canvas.width,canvas.height);
+   if(ia>=0)draw(bm[ia],1)
+   else{const j=near(a,ok);if(j>=0)draw(imgs[j],1)}
+   ctx.globalAlpha=1;dirty=false}
+  if(Math.abs(tp-P)>.0005||dirty)req()}
+ function req(){if(!raf&&vis)raf=requestAnimationFrame(tick)}
+ new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting||e.boundingClientRect.top<innerHeight*3)load();},{rootMargin:'300% 0px'}).observe(document.querySelector('.cup'));
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();req()}}).observe(stage);
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});size();
+}
 
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -77,15 +115,17 @@ async function boot(){
  const K=[[0,58,1.12,20],[.25,44,1.0,95],[.5,28,.78,200],[.75,20,.9,300],[1,12,1.08,410]];
  const key4=(p)=>{for(let i=1;i<K.length;i++){if(p<=K[i][0]){const a=K[i-1],b=K[i],t=sm(0,1,(p-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t)]}}return K[K.length-1].slice(1)};
 
- let P=0,vis=true,t0=performance.now(),prev=t0;
+ let P=0,vis=true,t0=performance.now(),prev=t0,bake=false;
  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
  const col0=new THREE.Color(0xc07e24),col1=new THREE.Color(0x5a2205);
  function frame(now){
-  requestAnimationFrame(frame);if(!vis||!ready)return;
+  requestAnimationFrame(frame);if(!vis||!ready||bake)return;
   if(small&&now-prev<30)return;                       // phones: ~30 fps is plenty for a slow turntable, halves GPU load
   const dt=Math.min(.05,(now-prev)/1000);prev=now;
   const tp=window.__cupP||0;P+=(tp-P)*Math.min(1,dt*5);
   if(!down){drag+=vx;vx*=.94}
+  step(now,dt)}
+ function step(now,dt){
   const [el,dm,az]=key4(P);
   const dist=R*3.7*dm*(small?.88/Math.min(1,camera.aspect):1);
   const a=THREE.MathUtils.degToRad(az)+drag+(reduce?0:now*.00008),e=THREE.MathUtils.degToRad(el);
@@ -107,5 +147,6 @@ async function boot(){
   renderer.render(scene,camera);
  }
  requestAnimationFrame(frame);
- window.__cup={renderer,get ready(){return ready}};
+ window.__cup={renderer,get ready(){return ready},
+  bakeAt(p,n){bake=true;steam.visible=false;P=p;drag=0;vx=0;for(let k=0;k<(n||3);k++)step(0,1/30);return canvas.toDataURL('image/webp',.82)}};
 }
