@@ -13,6 +13,8 @@
 <link rel="preload" href="fonts/CormorantGaramond-cyrillic-44d82a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
+<style>.film{--fg:var(--cream);--accent:var(--amber);--shade:rgba(13,9,6,.6);--font-display:var(--serif);background:var(--ink)}.film__stage{background-color:var(--ink)}.film-scene h2{font-weight:500;letter-spacing:-.02em;text-transform:none;line-height:.92}.film-scene p,.film-scene .kicker,.film__count,.film__hint{font-family:var(--sans)}.film-scene .btn{font-family:var(--sans);color:var(--ink)}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body class="is-loading">
@@ -50,6 +52,35 @@
     </div>
   </div>
   <div class="hero-foot"><span>Қош келдіңіз</span><span class="scroll"><i></i>листайте вниз</span></div>
+</section>
+
+<!-- SCROLL FILM -->
+<section class="film" id="film" aria-label="Фильм: чай наливают в чашку, пар превращается в зал чайного дома">
+  <div class="film__stage">
+    <canvas class="film__canvas" role="img" aria-label="Чай льётся в чёрную чашку, поднимается пар, из пара появляется зал чайханы с подушками и низким столом"></canvas>
+    <div class="film__shade"></div>
+    <div class="film__scenes">
+      <div class="film-scene" data-from="0" data-to="0.3" data-name="Капля">
+        <p class="kicker">01 · Заварка</p>
+        <h2 data-split>Одна капля</h2>
+        <p>Лист раскрывается за сорок секунд. Мы ждём их все.</p>
+      </div>
+      <div class="film-scene" data-from="0.3" data-to="0.62" data-name="Пар">
+        <p class="kicker">02 · Аромат</p>
+        <h2 data-split>Пар становится светом</h2>
+        <p>Через пять минут вы забудете, который час.</p>
+      </div>
+      <div class="film-scene film-scene--end" data-from="0.62" data-to="1" data-name="Место">
+        <p class="kicker">03 · Дастархан</p>
+        <h2 data-split>Место уже ждёт</h2>
+        <a class="btn" href="#book">Занять столик</a>
+      </div>
+    </div>
+    <div class="film__bar" aria-hidden="true"><i></i></div>
+    <div class="film__count" aria-hidden="true"></div>
+    <div class="film__hint" aria-hidden="true">Листайте</div>
+    <div class="film__load" aria-hidden="true"><i></i></div>
+  </div>
 </section>
 
 <!-- MARQUEE -->
@@ -180,5 +211,7 @@
 <script src="vendor/lenis.min.js"></script>
 <script src="app.js"></script>
 <script type="module" src="cup.js"></script>
+<script src="film.js"></script>
+<script>Film.init({root:'#film',desktop:{dir:'frames/d/',count:150,ext:'webp'},mobile:{dir:'frames/m/',count:100,ext:'webp'},poster:'frames/poster.webp',fallbackVideo:'frames/fallback-m.mp4',scrollVh:{desktop:600,mobile:450}});window.ScrollTrigger&&requestAnimationFrame(()=>ScrollTrigger.refresh());</script>
 </body>
 </html>
