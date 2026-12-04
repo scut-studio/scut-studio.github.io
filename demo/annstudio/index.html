@@ -11,6 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'14'%20fill%3D'%23cdbca6'%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="engine/fonts/CormorantGaramond-cyrillic-44d82a.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="engine/fonts/fonts.css">
 <link rel="stylesheet" href="engine/morph.css">
+<link rel="preload" as="image" href="images/k1-d.webp" media="(max-width:820px)" fetchpriority="high">
 <style>
 :root{--bg:#f6eee8;--ink:#2b1f22;--muted:#6e5c5c;--line:rgba(43,31,34,.16);--accent:#cdbca6;--on-accent:#2b1f22;--surface:#efe2da;--dark:#2b1f22;--accent-text:#8a7358;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Onest',system-ui,sans-serif;--h-weight:300;--h-track:.01em;--h-lh:.98;--h-transform:none;--scene-align:center;--scene-text:center}
 *{box-sizing:border-box}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -55,7 +56,7 @@ h2.sec{font:var(--h-weight) clamp(38px,6vw,84px)/1 var(--font-display);letter-sp
 [data-layout=board] .svc{break-inside:avoid;grid-template-columns:1fr auto;grid-template-areas:'t p' 'b b';border:0;padding:0 0 34px;gap:4px 16px}
 [data-layout=board] .svc:last-child{border:0}
 [data-layout=board] .svc__n,[data-layout=board] .svc__d{display:none}[data-layout=board] .svc__t{grid-area:t}[data-layout=board] .svc__p{grid-area:p;color:var(--accent-text)}
-[data-layout=board] .svc__b{grid-area:b;justify-self:start;min-height:40px;margin-top:8px}
+[data-layout=board] .svc__b{grid-area:b;justify-self:start;min-height:44px;margin-top:8px}
 [data-layout=board] .svc h3{border-bottom:0}
 [data-align=center] h2.sec,[data-align=center] .eyebrow{text-align:center}[data-align=center] .philo p.big{margin-inline:auto;text-align:center}[data-align=center] .facts{text-align:center}
 .book{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 96%,transparent),color-mix(in srgb,var(--dark) 82%,transparent) 50%,var(--dark)),url(images/k5-d.webp) center/cover,var(--dark);color:#f4ece6}.book .rv{opacity:1;transform:none}

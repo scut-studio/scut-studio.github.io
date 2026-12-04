@@ -92,7 +92,7 @@
 
   function init(cfg) {
     var root = typeof cfg.root === 'string' ? document.querySelector(cfg.root) : cfg.root; if (!root) return null;
-    cfg = Object.assign({ lerp: .12, hold: .22, strength: 1, particles: 2, tint: '#ffd9a0', mobileQuery: '(max-width: 820px)',
+    cfg = Object.assign({ lerp: .12, hold: .22, strength: 1, particles: 2, tint: '#ffd9a0', mobileQuery: '(max-width: 820px)', phoneQuery: '(max-width: 820px), (pointer: coarse)',
       scrollVh: { desktop: 700, mobile: 560 } }, cfg);
     var stage = root.querySelector('.film__stage'), canvas = root.querySelector('.film__canvas');
     var bar = root.querySelector('.film__bar i'), counter = root.querySelector('.film__count'), loadEl = root.querySelector('.film__load i');
@@ -111,7 +111,9 @@
     var q = /[?&]mode=(webgl|cross|static)/.exec(location.search), mode;
     var rm = g.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var conn = navigator.connection || {};
-    mode = q ? q[1] : (rm || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) ? 'static' : 'webgl';
+    // phone-first: narrow screens and touch devices never get WebGL / sticky scrub; they get a plain stacked gallery (mode 'static' + .film--phone)
+    var phone = !!(g.matchMedia && matchMedia(cfg.phoneQuery).matches) && !q;
+    mode = q ? q[1] : (phone || rm || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) ? 'static' : 'webgl';
     var mq = g.matchMedia(cfg.mobileQuery), mobile = mq.matches;
     var S = { mode: mode, pos: 0, cur: 0, target: 0, progress: 0, loaded: 0, total: N, fps: 0, gl: false };
     g.__morph = S;
@@ -250,13 +252,27 @@
       if (e.pointerType === 'touch') return;
       ptrT = [e.clientX / g.innerWidth, 1 - e.clientY / g.innerHeight]; parT = [(e.clientX / g.innerWidth - .5) * .03, (e.clientY / g.innerHeight - .5) * -.02];
     }, { passive: true });
-    mq.addEventListener && mq.addEventListener('change', function () { mobile = mq.matches; setHeight(); resize(); loadImages(); readProgress(); request(); });
+    mq.addEventListener && mq.addEventListener('change', function () { if (mode === 'static') return; mobile = mq.matches; setHeight(); resize(); loadImages(); readProgress(); request(); });
     if ('IntersectionObserver' in g) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) { last = 0; readProgress(); request(); } }, { rootMargin: '100px' }).observe(root);
 
+    function phoneGallery() {
+      root.classList.add('film--phone'); canvas.parentNode.removeChild(canvas); stage.style.setProperty('--poster', 'none');
+      [].forEach.call(root.querySelectorAll('.film__bar,.film__count,.film__hint,.film__load,.film__shade'), function (n) { n.parentNode.removeChild(n); });
+      var io = 'IntersectionObserver' in g ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
+      scenes.forEach(function (s, i) {
+        s.el.style.setProperty('--o', 1); s.el.style.setProperty('--y', 0); s.el.inert = false;
+        var sl = slides[Math.min(i, N - 1)], url = sl && (sl.m || sl.d); if (!url) return;
+        var im = new Image(); im.className = 'film-img'; im.alt = ''; im.decoding = 'async'; im.src = url;
+        if (i === 0) { im.fetchPriority = 'high'; } else { im.loading = 'lazy'; }
+        s.el.insertBefore(im, s.el.firstChild);
+        if (i > 0) { if (io) io.observe(im); else im.classList.add('is-in'); }
+      });
+    }
     function boot() {
       root.classList.add('film--' + mode); setHeight();
       var c0 = (slides[0].colors || ['#222'])[0]; var pu = mobile ? (slides[0].m || slides[0].d) : (slides[0].d || slides[0].m);
       stage.style.setProperty('--poster', pu ? 'url("' + new URL(pu, location.href).href + '")' : 'none'); stage.style.setProperty('--c0', c0);
+      if (mode === 'static' && phone) return phoneGallery();
       if (mode === 'static') { canvas.style.display = 'none'; scenes.forEach(function (s) { s.el.style.setProperty('--o', 1); s.el.style.setProperty('--y', 0); }); return; }
       if (mode === 'webgl') { try { initGL(); } catch (e) { console.warn('morph: ' + e.message); mode = S.mode = 'cross'; root.classList.remove('film--webgl'); root.classList.add('film--cross'); } }
       if (mode === 'cross') ctx2d = canvas.getContext('2d', { alpha: false });

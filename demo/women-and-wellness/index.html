@@ -11,6 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'14'%20fill%3D'%231f5d63'%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="engine/fonts/Manrope-cyrillic-9ae50d.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="engine/fonts/fonts.css">
 <link rel="stylesheet" href="engine/morph.css">
+<link rel="preload" as="image" href="images/k1-d.webp" media="(max-width:820px)" fetchpriority="high">
 <style>
 :root{--bg:#f2eadf;--ink:#2a221c;--muted:#6a5b4e;--line:rgba(42,34,28,.16);--accent:#1f5d63;--on-accent:#ffffff;--surface:#e9dece;--dark:#1f1813;--accent-text:#1f5d63;--font-display:'Prata',Georgia,serif;--font-body:'Manrope',system-ui,sans-serif;--h-weight:400;--h-track:-.03em;--h-lh:.98;--h-transform:none}
 *{box-sizing:border-box}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -55,7 +56,7 @@ h2.sec{font:var(--h-weight) clamp(38px,6vw,84px)/1 var(--font-display);letter-sp
 [data-layout=board] .svc{break-inside:avoid;grid-template-columns:1fr auto;grid-template-areas:'t p' 'b b';border:0;padding:0 0 34px;gap:4px 16px}
 [data-layout=board] .svc:last-child{border:0}
 [data-layout=board] .svc__n,[data-layout=board] .svc__d{display:none}[data-layout=board] .svc__t{grid-area:t}[data-layout=board] .svc__p{grid-area:p;color:var(--accent-text)}
-[data-layout=board] .svc__b{grid-area:b;justify-self:start;min-height:40px;margin-top:8px}
+[data-layout=board] .svc__b{grid-area:b;justify-self:start;min-height:44px;margin-top:8px}
 [data-layout=board] .svc h3{border-bottom:0}
 [data-align=center] h2.sec,[data-align=center] .eyebrow{text-align:center}[data-align=center] .philo p.big{margin-inline:auto;text-align:center}[data-align=center] .facts{text-align:center}
 .book{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 96%,transparent),color-mix(in srgb,var(--dark) 82%,transparent) 50%,var(--dark)),url(images/k5-d.webp) center/cover,var(--dark);color:#f4ece6}.book .rv{opacity:1;transform:none}
