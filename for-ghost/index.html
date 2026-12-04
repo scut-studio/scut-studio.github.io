@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ghost barbershop · Караганда — демо-концепт сайта</title><link rel="canonical" href="https://scut-studio.github.io/for-ghost/"><meta property="og:image" content="https://scut-studio.github.io/for-ghost/og.jpg">
+<meta name="description" content="Демо-концепт сайта для Ghost barbershop (Караганда). Подготовил веб-разработчик Мирас. Не официальный сайт заведения.">
+<meta name="theme-color" content="#0e0e10">
+
+<link rel="preload" href="fonts/Inter-cyrillic-e34c5f.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#0e0e10;--bg2:#17171a;--ink:#f2efe9;--muted:#aaa69f;--acc:#d63a2f;--acc2:#d9b26a;--line:rgba(242,239,233,.14)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:2}
+section{padding:72px 20px;max-width:1100px;margin:auto}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2);font-weight:700}
+h2{font-size:clamp(34px,8vw,68px);margin:10px 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:6px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;transition:transform .25s,filter .25s;min-height:52px}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;border:1px solid var(--line)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.ghost:hover{border-color:var(--acc2)}}
+.btn.wa{background:#25d366;color:#06240f}
+.demo{position:relative;z-index:25;background:var(--acc2);color:#111;font-size:12.5px;text-align:center;padding:8px 14px;font-weight:600}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(var(--bg),transparent)}
+.logo{font-family:'Oswald';font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+header .btn{padding:10px 16px;min-height:42px;font-size:12px}header nav{display:none}
+@media(min-width:800px){header{padding:14px 40px}header nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}header nav a:hover{color:var(--ink)}}
+.hero{min-height:92svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 20px 56px;margin-top:-70px;position:relative;isolation:isolate}
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 40%,var(--bg) 100%)}
+.hero .wrap{max-width:1100px;width:100%;margin-inline:auto}
+.hero h1{font-size:clamp(52px,13vw,150px);letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .w:nth-child(3){animation-delay:.24s;color:var(--acc)}
+@keyframes up{from{opacity:0;transform:translateY(60px) rotate(2deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.hero p{color:#d6d1c9;max-width:480px;margin:22px 0 26px;font-size:17px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 85%,transparent);padding:22px 18px;border-radius:8px}
+.stat b{font:700 clamp(32px,8vw,54px) 'Oswald';display:block;color:var(--acc2)}.stat span{color:var(--muted);font-size:14px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.bg{background:var(--bg2);max-width:none;border-block:1px solid var(--line)}.bg>.in{max-width:1100px;margin:auto}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:99px;font:600 14px Inter;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.list{display:none}.list.on{display:block;animation:fade .4s}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:clamp(18px,4.4vw,26px);flex:none;max-width:64%}
+.item .dots{flex:1;border-bottom:2px dotted #ffffff33;transform:translateY(-6px);min-width:16px}
+.item .pr{font:700 clamp(17px,4.4vw,24px) 'Oswald';color:var(--acc2);white-space:nowrap}.item .pr.q{color:var(--muted);font:500 14px Inter}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+.perks{list-style:none;display:grid;gap:10px}
+.perks li{border:1px solid var(--line);border-radius:8px;padding:18px 18px 18px 52px;position:relative;font-size:17px;background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+.perks li::before{content:"";position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
+@media(min-width:800px){.perks{grid-template-columns:1fr 1fr}}
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:26px;background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.score b{font:700 clamp(60px,14vw,110px) 'Oswald';color:var(--acc2);line-height:1}
+.score .st{color:var(--acc2);font-size:26px;letter-spacing:4px}.score p{color:var(--muted)}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.trk{display:flex;gap:40px;width:max-content;font:700 clamp(28px,7vw,58px) 'Oswald';text-transform:uppercase;white-space:nowrap}
+.trk span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--acc2)}
+.visit{display:grid;gap:14px}
+.info{border:1px solid var(--line);border-radius:8px;padding:24px;background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.info div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info div span:last-child{color:var(--muted);text-align:right}
+.cta{text-align:center;padding:90px 20px}
+.cta .btn{font-size:clamp(17px,4.5vw,24px);padding:22px 34px;width:100%;max-width:520px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36680}70%,100%{box-shadow:0 0 0 22px #25d36600}}
+footer{padding:30px 20px 110px;color:var(--muted);font-size:13px;text-align:center}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;height:56px;border-radius:8px;background:#25d366;color:#06240f;font:700 16px Inter;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px #000a;transform:translateY(120px);transition:transform .4s}
+.fab.show{transform:none}@media(min-width:800px){.fab{left:auto;right:24px;bottom:24px;padding:0 26px}}
+.rv{opacity:0;transform:translateY(34px)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.hero h1 .w{animation:none}.rv{opacity:1!important;transform:none!important}.cta .btn{animation:none}}
+</style>
+<script>/* PHONE GATE: <=900px or touch -> no GSAP, no WebGL, no scroll-scrub; desktop.js and gsap are never requested */var PHONE=matchMedia("(max-width:900px),(pointer:coarse)").matches;document.documentElement.className+=PHONE?" is-phone":" is-desk";</script>
+<style>html.is-phone #gl,html.is-phone .cursor,html.is-phone .grain{display:none!important}html.is-phone .reveal,html.is-phone .rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}html.is-phone .reveal.on,html.is-phone .rv.on{opacity:1!important;transform:none!important}html.is-phone #track,html.is-phone #trk{animation:phmq 32s linear infinite}@keyframes phmq{to{transform:translateX(-50%)}}</style>
+</head>
+<body>
+<div class="demo">Демо-концепт сайта для «Ghost barbershop». Подготовил веб-разработчик Мирас, это не официальный сайт заведения.</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#top">Ghost barbershop</a>
+  <nav><a href="#prices">Услуги</a><a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#visit">Контакты</a></nav>
+  <a class="btn" href="https://wa.me/77770519008?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Ghost%20barbershop">Записаться</a>
+</header>
+<main id="top">
+  <section class="hero"><video class="hv" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true" tabindex="-1"><source src="assets/hero-m.mp4" type="video/mp4" media="(max-width:799px)"><source src="assets/hero.mp4" type="video/mp4"></video><div class="wrap">
+    <span class="eyebrow">барбершоп · Караганда</span>
+    <h1><span class="w">Тихо.</span> <span class="w">Чётко.</span> <span class="w">Ghost.</span></h1>
+    <p>Два филиала в Караганде. Работаем по предварительной записи, без очередей.</p>
+    <div class="row"><a class="btn wa" id="heroWa" href="https://wa.me/77770519008?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Ghost%20barbershop"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.8-.1 1.4z"/></svg> Записаться в WhatsApp</a><a class="btn ghost" href="https://zapis.me/ghost-barbershop" rel="noopener">Онлайн-запись</a></div>
+  </div></section>
+  <section><div class="stats"><div class="stat rv"><b data-c="4.9" data-d="1">0</b><span>рейтинг в 2ГИС</span></div><div class="stat rv"><b data-c="294" data-d="0">0</b><span>оценок</span></div><div class="stat rv"><b data-c="127" data-d="0">0</b><span>отзывов</span></div><div class="stat rv"><b>10:00</b><span>открываемся</span></div></div></section>
+  <div class="mq"><div class="trk" id="trk"><span>Стрижка</span><span>Борода</span><span>Fade</span><span>Укладка</span><span>Стрижка</span><span>Борода</span><span>Fade</span><span>Укладка</span></div></div>
+  <div class="bg" id="prices"><section class="in">
+    <span class="eyebrow">Услуги и цены</span><h2 class="rv">Что делаем</h2>
+    <div class="tabs" role="tablist"><button class="on" data-t="0">Услуги</button></div><div class="list on"><div class="item"><h3>Мужская стрижка</h3><span class="dots"></span><span class="pr q">уточняется</span></div><div class="item"><h3>Стрижка + борода</h3><span class="dots"></span><span class="pr q">уточняется</span></div><div class="item"><h3>Оформление бороды</h3><span class="dots"></span><span class="pr q">уточняется</span></div><div class="item"><h3>Детская стрижка</h3><span class="dots"></span><span class="pr q">уточняется</span></div></div>
+    <p class="note">Цены и услуги взяты из открытой карточки 2ГИС. Где написано «уточняется», в рабочей версии будут ваши цены.</p>
+  </section></div>
+  <section id="why"><span class="eyebrow">Удобно</span><h2 class="rv">Почему к нам</h2><ul class="perks"><li class="rv">2 филиала</li><li class="rv">Только по записи, без очередей</li><li class="rv">Онлайн-запись на zapis.me</li></ul></section>
+  <section id="reviews"><span class="eyebrow">Отзывы</span><h2 class="rv">Нам доверяют</h2>
+    <div class="score rv"><b>4.9</b><div><div class="st">★★★★★</div><p>294 оценок и 127 отзывов в 2ГИС</p></div>
+    <a class="btn ghost" style="margin-left:auto" href="https://2gis.kz/karaganda/firm/70000001083359147" rel="noopener">Читать в 2ГИС</a></div>
+    <p class="note">В рабочей версии здесь будут карточки ваших настоящих отзывов и фото работ.</p></section>
+  <section id="visit"><span class="eyebrow">Как нас найти</span><h2 class="rv">Адрес</h2>
+    <div class="visit"><div class="info">
+      <div><span>Адрес</span><span>Караганда, ул. Сарыарка, 6, ЖК Комфортный дом</span></div>
+      <div><span>Открываемся</span><span>в 10:00</span></div>
+      <div><span>Телефон</span><span><a href="tel:+77770519008">+7 777 051 90 08</a></span></div>
+      <div><span>Instagram</span><span><a href="https://instagram.com/ghost_barbershop_krg" rel="noopener">@ghost_barbershop_krg</a></span></div>
+      <a class="btn ghost" style="width:100%;margin-top:18px" href="https://2gis.kz/karaganda/firm/70000001083359147" rel="noopener">Маршрут в 2ГИС</a>
+    </div></div></section>
+  <div class="cta"><h2 class="rv" style="margin-bottom:26px">Ждём вас</h2><a class="btn wa" href="https://wa.me/77770519008?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Ghost%20barbershop"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.8-.1 1.4z"/></svg> Записаться в WhatsApp</a></div>
+  <footer>Демо-концепт для «Ghost barbershop» · данные из открытой карточки 2ГИС · сайт: веб-разработчик Мирас · Видео: Mixkit (Mixkit Stock Video Free License), клип №271</footer>
+</main>
+<a class="fab" id="fab" href="https://wa.me/77770519008?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Ghost%20barbershop"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.8-.1 1.4z"/></svg> Записаться</a>
+<script>(function(){var d=document;function L(u,cb){var e=d.createElement("script");e.src=u;e.onload=cb;d.body.appendChild(e)}if(!PHONE){L("./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",function(){L("./vendor/cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",function(){import("./desktop.js")})})}})();</script>
+<script>
+const lists=[...document.querySelectorAll('.list')];
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));lists.forEach((l,i)=>l.classList.toggle('on',i==b.dataset.t))});
+const fab=document.getElementById('fab');new IntersectionObserver(([e])=>fab.classList.toggle('show',!e.isIntersecting)).observe(document.getElementById('heroWa'));
+</script>
+
+<script>if(PHONE){(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal,.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('[data-count]').forEach(function(b){var dec=+(b.dataset.dec||0);b.textContent=(+b.dataset.count).toFixed(dec).replace('.',',')+(b.dataset.suffix||'')});
+document.querySelectorAll('[data-c]').forEach(function(el){var d=+el.dataset.d,t=+el.dataset.c;el.textContent=d?t.toFixed(d):Math.round(t).toLocaleString('ru-RU')});
+document.querySelectorAll('.panel').forEach(function(p){p.addEventListener('click',function(){document.querySelectorAll('.panel').forEach(function(q){q.classList.toggle('open',q===p)})})});})()}</script>
+</body>
+</html>

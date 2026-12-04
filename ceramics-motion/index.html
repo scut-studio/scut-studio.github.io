@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sanat Ceramics: авторская керамика в Алматы (демо-концепт)</title><link rel="canonical" href="https://scut-studio.github.io/ceramics-motion/"><meta property="og:image" content="https://scut-studio.github.io/ceramics-motion/og.jpg">
+<meta name="description" content="Авторская керамика Sanat Ceramics, Алматы, ЖК Jazz-квартал, Сатпаева 133/7. Демо-концепт сайта, не официальный сайт.">
+<meta property="og:title" content="Sanat Ceramics: авторская керамика в Алматы (демо-концепт)">
+<meta property="og:description" content="Демо-концепт, не официальный сайт.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%23e0a149'/%3E%3C/svg%3E">
+<script>(function(){var m=matchMedia('(max-width:900px), (pointer:coarse)').matches;document.documentElement.className=m?'ph':'dk';matchMedia('(max-width:900px), (pointer:coarse)').addEventListener('change',function(){location.reload()})})();</script>
+<link rel="preload" href="fonts/Gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="phone/bottle-still.webp" as="image" media="(max-width:900px)">
+<link rel="preload" href="phone/moon-still.webp" as="image" media="(max-width:900px)">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-label="Sanat Ceramics, каталог ваз">
+ <canvas id="room"></canvas>
+ <div id="shadow"></div>
+ <canvas id="gl"></canvas>
+ <h1 id="brand"><span class="sq">Sanat.</span></h1>
+ <nav id="nav" aria-label="Меню">
+  <div class="search"><span>Поиск</span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M9.8 9.8 13 13"/></svg></div>
+  <ul class="cat"><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Новое</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Вазы</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Посуда</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Объекты</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Подарки</span></a></li></ul>
+  <ul class="acc"><li><a href="https://instagram.com/sanat.ceramics" target="_blank" rel="noopener"><span class="sq">Instagram</span></a></li><li><a href="https://wa.me/77072410888" target="_blank" rel="noopener"><span class="sq">WhatsApp</span></a></li><li><a href="https://2gis.kz/almaty/firm/70000001068596347" target="_blank" rel="noopener"><span class="sq">Адрес</span></a></li></ul>
+ </nav>
+ <section id="pdp" aria-hidden="true" aria-live="polite">
+  <h2 class="title" id="pdp-title"><span class="sq"></span></h2>
+  <div id="card" role="dialog" aria-labelledby="pdp-title"><p class="copy" id="copy"></p><a class="cta" id="cta" href="https://wa.me/77072410888" target="_blank" rel="noopener">Узнать о наличии</a></div>
+  <button id="close" type="button">Закрыть</button>
+ </section>
+ <div class="vh-list"><button class="vh" data-i="0">Бутыль</button><button class="vh" data-i="1">Луна</button><button class="vh" data-i="2">Амфора</button><button class="vh" data-i="3">Чаша</button></div>
+</div>
+<div class="demo-note">Демо-концепт, не официальный сайт Sanat Ceramics</div>
+
+<main id="phone">
+ <section class="p-hero" aria-label="Sanat Ceramics">
+  <h1 class="p-brand"><span class="sq">Sanat.</span></h1>
+  <nav class="p-nav" aria-label="Меню">
+   <div class="search"><span>Поиск</span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M9.8 9.8 13 13"/></svg></div>
+   <ul class="cat"><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Новое</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Вазы</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Посуда</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Объекты</span></a></li><li><a href="https://sanatstore.kz" target="_blank" rel="noopener"><span class="sq">Подарки</span></a></li></ul>
+   <ul class="acc"><li><a href="https://instagram.com/sanat.ceramics" target="_blank" rel="noopener"><span class="sq">Instagram</span></a></li><li><a href="https://wa.me/77072410888" target="_blank" rel="noopener"><span class="sq">WhatsApp</span></a></li><li><a href="https://2gis.kz/almaty/firm/70000001068596347" target="_blank" rel="noopener"><span class="sq">Адрес</span></a></li></ul>
+  </nav>
+  <div class="p-hint">листайте вазы вбок</div>
+  <div class="p-row" id="p-row"><a href="#p-bottle" aria-label="Бутыль"><img alt="Бутыль" data-src="phone/bottle-still.webp" style="--h:553" decoding="async"></a><a href="#p-moon" aria-label="Луна"><img alt="Луна" data-src="phone/moon-still.webp" style="--h:377" decoding="async"></a><a href="#p-amphora" aria-label="Амфора"><img alt="Амфора" data-src="phone/amphora-still.webp" style="--h:407" decoding="async"></a><a href="#p-bowl" aria-label="Чаша"><img alt="Чаша" data-src="phone/bowl-still.webp" style="--h:209" decoding="async"></a></div>
+  <div class="demo-top">Демо-концепт, не официальный сайт Sanat Ceramics</div>
+ </section>
+ 
+<section class="p-prod" id="p-bottle" data-i="0" data-h="553" aria-labelledby="pt-bottle">
+ <div class="p-stage"><img class="room" alt="" data-src="assets/room.webp" decoding="async"><div class="shadow"></div><img class="vessel" alt="Бутыль: вращается при свайпе" data-k="bottle" data-src="phone/bottle-00.webp" draggable="false"><h2 class="ptitle" id="pt-bottle"><span class="sq">Бутыль</span></h2><div class="spinhint">крутите пальцем</div></div>
+ <div class="p-card reveal"><p class="copy">Высокая ваза-бутыль тёплого терракотового цвета с узким горлышком. Если поставить внутрь свечу, горлышко светится янтарным светом. Подойдёт для одной ветки, сухоцветов или как самостоятельный объект.</p><a class="cta" href="https://wa.me/77072410888" target="_blank" rel="noopener">Узнать о наличии</a></div>
+</section>
+<section class="p-prod" id="p-moon" data-i="1" data-h="377" aria-labelledby="pt-moon">
+ <div class="p-stage"><img class="room" alt="" data-src="assets/room.webp" decoding="async"><div class="shadow"></div><img class="vessel" alt="Луна: вращается при свайпе" data-k="moon" data-src="phone/moon-00.webp" draggable="false"><h2 class="ptitle" id="pt-moon"><span class="sq">Луна</span></h2><div class="spinhint">крутите пальцем</div></div>
+ <div class="p-card reveal"><p class="copy">Круглая лунная ваза из светлой керамики с ржаво-коричневыми вкраплениями глазури. С небольшой свечой внутри края светятся мягким янтарным светом, и комната становится теплее. Хороша и сама по себе.</p><a class="cta" href="https://wa.me/77072410888" target="_blank" rel="noopener">Узнать о наличии</a></div>
+</section>
+<section class="p-prod" id="p-amphora" data-i="2" data-h="407" aria-labelledby="pt-amphora">
+ <div class="p-stage"><img class="room" alt="" data-src="assets/room.webp" decoding="async"><div class="shadow"></div><img class="vessel" alt="Амфора: вращается при свайпе" data-k="amphora" data-src="phone/amphora-00.webp" draggable="false"><h2 class="ptitle" id="pt-amphora"><span class="sq">Амфора</span></h2><div class="spinhint">крутите пальцем</div></div>
+ <div class="p-card reveal"><p class="copy">Амфора с рёбрами и двумя ручками: глазурь темнее в бороздках и золотится на выступах. Свет изнутри подсвечивает каждое ребро. Ручки сделаны так, чтобы вазу было удобно переносить.</p><a class="cta" href="https://wa.me/77072410888" target="_blank" rel="noopener">Узнать о наличии</a></div>
+</section>
+<section class="p-prod" id="p-bowl" data-i="3" data-h="209" aria-labelledby="pt-bowl">
+ <div class="p-stage"><img class="room" alt="" data-src="assets/room.webp" decoding="async"><div class="shadow"></div><img class="vessel" alt="Чаша: вращается при свайпе" data-k="bowl" data-src="phone/bowl-00.webp" draggable="false"><h2 class="ptitle" id="pt-bowl"><span class="sq">Чаша</span></h2><div class="spinhint">крутите пальцем</div></div>
+ <div class="p-card reveal"><p class="copy">Низкая широкая чаша с волнистым краем: светлая, с ржавыми подтёками глазури. Свеча внутри бросает на стенки мягкие тени. Подойдёт для фруктов, ключей или как подсвечник для вечернего света.</p><a class="cta" href="https://wa.me/77072410888" target="_blank" rel="noopener">Узнать о наличии</a></div>
+</section>
+ <footer class="p-foot">
+  <h2><span class="sq">Sanat.</span></h2>
+  <p>Sanat Ceramics, гончарная мастерская. Алматы, ЖК Jazz-квартал, ул. Каныша Сатпаева, 133/7. Работает по предварительной записи.</p>
+  <ul>
+   <li>WhatsApp: <a href="https://wa.me/77072410888" target="_blank" rel="noopener">+7 707 241 08 88</a></li>
+   <li>Instagram: <a href="https://instagram.com/sanat.ceramics" target="_blank" rel="noopener">@sanat.ceramics</a></li>
+   <li>2ГИС: 5,0 по 122 оценкам, <a href="https://2gis.kz/almaty/firm/70000001068596347" target="_blank" rel="noopener">карточка</a></li>
+   <li>Интернет-магазин: <a href="https://sanatstore.kz" target="_blank" rel="noopener">sanatstore.kz</a></li>
+  </ul>
+  <p class="demo">Демо-концепт, не официальный сайт Sanat Ceramics. Картинки ваз временные.</p>
+ </footer>
+</main>
+<script>window.__V=[["bottle", "Бутыль", 553, "Высокая ваза-бутыль тёплого терракотового цвета с узким горлышком. Если поставить внутрь свечу, горлышко светится янтарным светом. Подойдёт для одной ветки, сухоцветов или как самостоятельный объект."], ["moon", "Луна", 377, "Круглая лунная ваза из светлой керамики с ржаво-коричневыми вкраплениями глазури. С небольшой свечой внутри края светятся мягким янтарным светом, и комната становится теплее. Хороша и сама по себе."], ["amphora", "Амфора", 407, "Амфора с рёбрами и двумя ручками: глазурь темнее в бороздках и золотится на выступах. Свет изнутри подсвечивает каждое ребро. Ручки сделаны так, чтобы вазу было удобно переносить."], ["bowl", "Чаша", 209, "Низкая широкая чаша с волнистым краем: светлая, с ржавыми подтёками глазури. Свеча внутри бросает на стенки мягкие тени. Подойдёт для фруктов, ключей или как подсвечник для вечернего света."]];
+(function(){var s=document.createElement('script');s.src=document.documentElement.className==='ph'?'phone.js':'desktop.js';document.body.appendChild(s)})();</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Нектар: магазин мёда в Алматы (демо-концепт)</title><link rel="canonical" href="https://scut-studio.github.io/nectar-motion/"><meta property="og:image" content="https://scut-studio.github.io/nectar-motion/og.jpg">
+<meta name="description" content="Горный, гречишный, разнотравье и мёд в сотах. Демо-концепт сайта для магазина мёда. Адрес, контакты и цены условные.">
+<meta property="og:title" content="Нектар: магазин мёда в Алматы (демо-концепт)">
+<meta property="og:description" content="Мёд и пчелопродукты в Алматы. Демо-концепт, не официальный сайт.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3e3bd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z' fill='%23e59a12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="image" href="phone/poster.jpg" media="(max-width:900px)">
+<script>
+/* PHONE GATE: <=900px or touch screen: three.js, WebGL and the glb are never requested. ?rec=1 / ?snap=1 = desktop path for the phone-asset recorder. */
+var REC=/[?&](rec|snap)=1/.test(location.search);
+var PHONE=matchMedia('(max-width:900px),(pointer:coarse)').matches&&!REC;
+document.documentElement.className=(PHONE?'is-phone':'is-desk')+((PHONE||innerWidth<760)?' m':'')+(REC?' is-rec':'')+(/snap=1/.test(location.search)?' is-snap':'')+' js';
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<style>
+:root{--ink:#1d1208;--muted:#6a4d27;--lilac:#f3e3bd;--num:#e5c274;--num-dark:rgba(233,166,32,.45);--violet:#a45f00;--honey:#e59a12;--wax:#fff4d6;--deep:#2b1807;--pad:clamp(18px,3.2vw,46px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);background:var(--lilac);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #b86e00;outline-offset:4px;border-radius:6px}
+body.on-dark a:focus-visible,.s2 a:focus-visible{outline-color:var(--wax)}
+.skip{position:fixed;left:12px;top:-70px;z-index:99;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-weight:700}.skip:focus{top:12px}
+
+/* NAV (solid background: nothing shows through) */
+.nav{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;padding:12px var(--pad);background:#f3e3bd;border-bottom:1px solid rgba(106,77,39,.18);transition:color .5s ease,background .5s ease}
+.logo{width:40px;height:40px;display:grid;place-items:center;margin-right:clamp(28px,5vw,66px)}
+.logo svg{width:38px;height:38px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.logo:hover svg,.logo:focus-visible svg{transform:rotate(90deg)}
+.nav__links{display:flex;gap:clamp(22px,4.5vw,58px);font-size:15.5px;font-weight:400}
+.nav__links a{position:relative;padding:8px 0}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.nav__links a:hover::after,.nav__links a:focus-visible::after{transform:scaleX(1)}
+.nav__cta{margin-left:auto;font-weight:600;font-size:16px;padding:9px 22px;border-radius:999px;border:1.5px solid currentColor;transition:background .3s,color .3s}
+.nav__cta:hover,.nav__cta:focus-visible{background:var(--ink);color:var(--wax)}
+body.on-dark .nav{color:#fff;background:#2b1807}
+body.on-dark .nav__cta:hover,body.on-dark .nav__cta:focus-visible{background:var(--wax);color:var(--deep)}
+
+/* BEE CANVAS */
+#bee{position:fixed;inset:0;z-index:20;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#bee.ready{opacity:1}
+.is-phone #bee{display:none}
+
+section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
+.flower{height:auto;position:absolute;pointer-events:none;user-select:none;will-change:transform}
+
+/* HERO */
+.hero{background:#f3e3bd url(assets/hero_honey.jpg) center/cover no-repeat;overflow:visible;z-index:3}
+.hero h1{position:absolute;left:0;right:0;top:15.5vh;text-align:center;font-weight:800;font-size:clamp(42px,6.25vw,112px);line-height:1.04;letter-spacing:-.035em;color:var(--ink);text-shadow:0 0 40px rgba(255,255,255,.35);will-change:transform;z-index:2}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line span{display:inline-block;transform:translateY(110%)}
+.loaded .hero h1 .line span{animation:rise 1.1s cubic-bezier(.2,.8,.15,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero__side{position:absolute;right:clamp(24px,6.5vw,120px);top:59vh;width:min(340px,80vw);z-index:2;opacity:0}
+.loaded .hero__side{animation:fade 1s .7s ease forwards}
+.hero__side p{font-size:clamp(15px,1.45vw,20px);line-height:1.32;color:var(--muted);font-weight:400}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.join{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:6px 22px 6px 6px;border-radius:999px;font-weight:600;font-size:clamp(15px,1.4vw,19px);transition:background .35s,color .35s}
+.join i{width:25px;height:32px;border:1.8px solid currentColor;border-radius:10px;display:grid;place-items:center;transition:transform .35s ease,background .35s}
+.join i svg{width:9px;height:9px}
+.join:hover,.join:focus-visible{background:var(--ink);color:var(--wax)}
+.join:hover i,.join:focus-visible i{transform:translateX(4px)}
+.s2 .join:hover,.s2 .join:focus-visible{background:var(--wax);color:var(--deep)}
+.hero .flower--cosmos{width:clamp(420px,64vw,1100px);left:-14vw;bottom:-24vw;transform-origin:60% 40%;filter:drop-shadow(0 30px 40px rgba(110,60,0,.2));z-index:1}
+
+/* SHARED TYPE */
+.num{font-weight:600;line-height:.8;letter-spacing:-.06em;font-size:clamp(110px,15vw,250px);color:var(--num)}
+.title{font-weight:700;font-size:clamp(30px,3.4vw,56px);line-height:1.12;letter-spacing:-.02em}
+.copy{margin-top:22px;font-size:clamp(13.5px,1.05vw,16px);line-height:1.6;color:var(--muted);max-width:420px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.15,1)}
+.in .reveal{opacity:1;transform:none}.in .reveal.d1{transition-delay:.1s}.in .reveal.d2{transition-delay:.22s}.in .reveal.d3{transition-delay:.34s}
+
+/* SECTION 01 (num is one rule everywhere: class .num, two digits, absolute in s1, first in the text block in s2 and s3) */
+.s1{background:linear-gradient(180deg,#efd699 0%,#f6e8c4 100%);z-index:2}
+.s1 .flower--hang{width:clamp(380px,46vw,820px);left:-9vw;top:-14vw;transform-origin:50% 0%}
+.s1 .num{position:absolute;left:6vw;top:50vh}
+.s1 .text{position:absolute;left:50vw;top:41vh;width:min(520px,44vw)}
+
+/* SECTION 02 (dark) */
+.s2{background:#2b1807 url(assets/s2_honey.jpg) center/cover no-repeat;color:#fff;z-index:3}
+.s2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,16,0,.5) 0%,rgba(35,16,0,0) 55%)}
+.s2 .num{color:var(--num-dark);position:relative}
+.s2 .text{position:absolute;left:6vw;top:22vh;width:min(500px,46vw)}
+.s2 .title{margin-top:22px}.s2 .copy{color:rgba(255,244,214,.88)}
+.s2 .flower--iris{width:clamp(380px,46vw,820px);right:-8vw;bottom:-20vw;transform-origin:30% 30%;filter:drop-shadow(0 40px 60px rgba(30,10,0,.5));z-index:2}
+
+/* SECTION 03 */
+.s3{background:linear-gradient(180deg,#f6e8c4 0%,#f3e3bd 100%);z-index:1}
+.s3 .flower--passion{width:clamp(360px,42vw,760px);left:-10vw;top:6vh;transform-origin:40% 50%}
+.s3 .text{position:absolute;left:54vw;top:26vh;width:min(500px,40vw)}
+.s3 .title{margin-top:24px}
+.copy a{border-bottom:1.5px solid var(--honey);font-weight:600;color:var(--ink)}
+.copy a:hover{background:rgba(229,154,18,.25)}
+
+/* FOOTER */
+.foot{background:#f3e3bd;height:100vh;z-index:1}
+.foot .brand{position:absolute;left:var(--pad);bottom:80px}
+.foot .brand strong{display:block;font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.02em}
+.foot .brand span{font-size:14px;color:var(--muted)}
+.foot .cols{position:absolute;right:calc(var(--pad) + 60px);bottom:80px;display:flex;gap:64px;font-size:14.5px;font-weight:500}
+.foot .cols a{display:block;line-height:1.9}
+.foot .cols a:hover{color:var(--violet)}
+.foot .cta{position:absolute;left:50%;top:15vh;transform:translateX(-50%);text-align:center;width:min(900px,90vw)}
+.foot .cta .title{font-size:clamp(30px,3.6vw,60px)}
+.foot .cta .join{margin-top:28px}
+.demo{position:absolute;left:0;right:0;bottom:0;padding:12px var(--pad);font-size:12.5px;color:var(--muted);border-top:1px solid rgba(106,77,39,.25);background:#efdba8}
+
+/* LOADER */
+.loader{position:fixed;inset:0;z-index:50;background:var(--lilac);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader svg{width:46px;height:46px;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PHONE-ONLY pieces: loop video + still bee images (the bee is never rendered live on a phone) */
+.hv,.bs{display:none}
+.is-phone .hv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#f3e3bd url(phone/poster.jpg) center/cover no-repeat}
+.is-phone .hero .flower--cosmos{display:none}
+.is-phone .bs{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:4;pointer-events:none}
+.is-phone section{height:auto;min-height:100vh;min-height:100svh}
+.is-phone .s2 .bs{z-index:3}
+
+/* MOBILE (same values as the prompt, applied at <=760px and on every phone) */
+.m .nav__links{display:none}
+.m .hero h1{top:14vh;font-size:8.4vw}
+.m .hero__side{top:auto;bottom:14vh;right:18px;width:62vw}
+.m .hero .flower--cosmos{width:110vw;left:-38vw;bottom:-55vw}
+.m .s1 .num{top:16vh;left:auto;right:6vw}
+.m .s1 .text,.m .s3 .text{left:18px;right:18px;width:auto;top:auto;bottom:10vh}
+.m .s2 .text{left:18px;right:18px;width:auto;top:14vh}
+.m .s3 .flower--passion{width:90vw}
+.m .foot .cols{right:18px;bottom:215px;gap:30px}
+.m .foot .brand{bottom:150px}
+.m .foot .cta{top:14vh}
+.m .copy{max-width:none}
+.is-phone section{overflow:hidden}
+.is-phone .hero__side{width:74vw;padding:16px 18px 10px;background:rgba(255,244,214,.86);border-radius:18px}
+.is-phone .hero__side p{color:var(--ink)}
+.is-phone .hero__side .join{margin-top:16px}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ .hero h1 .line span{transform:none}.hero__side{opacity:1}
+}
+/* recorder: hero background + cosmos + canvas only */
+.is-rec .loader,.is-rec .nav,.is-rec .skip,.is-rec .hero h1,.is-rec .hero__side,.is-rec .s1,.is-rec .s2,.is-rec .s3,.is-rec .foot{display:none!important}
+.is-rec #bee{opacity:1;transition:none}
+.is-snap,.is-snap body{background:transparent!important}
+.is-snap .hero{background:none!important}
+.is-snap .flower{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="loader" id="loader"><svg viewBox="0 0 40 40" fill="#1d1208" aria-hidden="true"><path d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/></svg></div>
+
+<nav class="nav" aria-label="Главное меню">
+  <a class="logo" href="#top" aria-label="Нектар, на главную"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/></svg></a>
+  <div class="nav__links"><a href="#about">О нашем мёде</a><a href="#contact">Контакты</a></div>
+  <a class="nav__cta" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener">Хочу такой сайт</a>
+</nav>
+
+<canvas id="bee" aria-hidden="true"></canvas>
+
+<main id="main">
+ <section class="hero" id="top" data-theme="light">
+   <video class="hv" muted loop playsinline preload="metadata" poster="phone/poster.jpg" aria-hidden="true" tabindex="-1"></video>
+   <h1 data-speed="0.55"><span class="line"><span>Настоящий мёд</span></span><span class="line"><span>в центре Алматы</span></span></h1>
+   <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8" src="assets/cosmos.webp" width="1024" height="1024" alt="">
+   <div class="hero__side">
+     <p>Горный, гречишный, разнотравье и мёд в сотах. Демо-концепт магазина мёда.</p>
+     <a class="join" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Хочу такой сайт</a>
+   </div>
+ </section>
+
+ <section class="s1" id="about" data-theme="light">
+   <img class="flower flower--hang" data-speed="0.35" data-rot="-6" src="assets/hang.webp" width="1024" height="1024" alt="" loading="lazy">
+   <div class="num reveal" aria-hidden="true">01</div>
+   <div class="text">
+     <h2 class="title reveal d1">Четыре вида<br>мёда<br>на полке</h2>
+     <p class="copy reveal d2">Горный мёд, разнотравье с подсолнухом, гречишный и мёд в сотах. Цены в демо условные: на сайте клиента здесь будет ваш прайс.</p>
+   </div>
+   <img class="bs" src="phone/bee1.webp" width="720" height="1280" alt="" loading="lazy">
+ </section>
+
+ <section class="s2" id="access" data-theme="dark">
+   <div class="text">
+     <div class="num reveal" aria-hidden="true">02</div>
+     <h2 class="title reveal d1">Пчелопродукты<br>для дома</h2>
+     <p class="copy reveal d2">Прополис, воск и пыльца в маленьких баночках. Прайс и фасовка клиента подставляются в одну минуту.</p>
+   </div>
+   <img class="flower flower--iris" data-speed="-0.3" data-rot="10" src="assets/iris.webp" width="1024" height="1024" alt="" loading="lazy">
+   <img class="bs" src="phone/bee2.webp" width="720" height="1280" alt="" loading="lazy">
+ </section>
+
+ <section class="s3" data-theme="light">
+   <img class="flower flower--passion" data-speed="-0.2" data-rot="-10" src="assets/passion.webp" width="1024" height="1024" alt="" loading="lazy">
+   <div class="text">
+     <div class="num reveal" aria-hidden="true">03</div>
+     <h2 class="title reveal d1">Заходите<br>за мёдом</h2>
+     <p class="copy reveal d2">Здесь будут адрес, часы работы и телефон магазина. Это демо-концепт: реальных контактов и цен на странице нет.</p>
+   </div>
+   <img class="bs" src="phone/bee3.webp" width="720" height="1280" alt="" loading="lazy">
+ </section>
+
+ <section class="foot" id="contact" data-theme="light">
+   <div class="cta"><h2 class="title reveal">Хотите такой же сайт для своего магазина?</h2><a class="join reveal d1" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Хочу такой сайт</a></div>
+   <div class="brand reveal"><strong>Нектар</strong><span>Магазин мёда, Алматы</span></div>
+   <div class="cols reveal d1"><div><a href="https://scut-studio.github.io/" rel="noopener">Scut Studio</a></div><div><a href="#top">Наверх</a></div></div>
+   <p class="demo">Демо-концепт Scut Studio, не официальный сайт магазина. Адрес, контакты и цены условные.</p>
+   <img class="bs" src="phone/bee4.webp" width="720" height="1280" alt="" loading="lazy">
+ </section>
+</main>
+
+<script>
+/* shared DOM layer. Phones: reveals + nav theme + loop video only (no scroll-scrub, no WebGL). */
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var secs=[].slice.call(document.querySelectorAll('main>section'));
+ if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:PHONE?.15:.3});secs.forEach(function(s){io.observe(s)})}else secs.forEach(function(s){s.classList.add('in')});
+ function theme(){var y=innerHeight*.06,d=false;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y&&s.dataset.theme==='dark')d=true});document.body.classList.toggle('on-dark',d)}
+ addEventListener('scroll',theme,{passive:true});theme();
+ var done=false;window.__ready=function(ok){if(done)return;done=true;document.getElementById('loader').classList.add('done');document.body.classList.add('loaded');if(ok)document.getElementById('bee').classList.add('ready')};
+ if(PHONE){setTimeout(window.__ready,400);
+  var v=document.querySelector('.hv');v.src='phone/loop.mp4';
+  if(!RM&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){x.isIntersecting?v.play().catch(function(){}):v.pause()})},{threshold:.1}).observe(v)}}
+ else{setTimeout(window.__ready,2500);
+  if(!REC&&!RM){var sp=[].slice.call(document.querySelectorAll('[data-speed]'));
+   function par(){sp.forEach(function(el){var s=el.closest('section'),p=-s.getBoundingClientRect().top/innerHeight;el.style.transform='translate3d(0,'+(p*el.dataset.speed*innerHeight).toFixed(1)+'px,0) rotate('+(p*(el.dataset.rot||0)).toFixed(2)+'deg)'})}
+   addEventListener('scroll',par,{passive:true});par()}}
+})();
+if(!PHONE){var s=document.createElement('script');s.type='module';s.src='bee.js';document.head.appendChild(s)}
+</script>
+</body>
+</html>
