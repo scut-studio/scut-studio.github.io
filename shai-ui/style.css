@@ -167,7 +167,7 @@ img,video,canvas{display:block;max-width:100%}
 @media (max-width:900px){.step{filter:none!important}.mist-v{filter:none;opacity:.55}.w>span{will-change:auto}}
 
 /* ===== phone layout (phone.js adds the classes): plain scrolling, videos instead of scrubbed canvas/WebGL ===== */
-.film--phone{height:auto}
+.film.film--phone{height:auto;min-height:0}
 .film--phone .film__stage{position:relative;height:auto;background:var(--ink)}
 .film--phone .film__canvas,.film--phone .film__shade,.film--phone .film__bar,.film--phone .film__count,.film--phone .film__hint,.film--phone .film__load{display:none}
 .film--phone .film__scenes{position:relative;inset:auto}
@@ -178,11 +178,29 @@ img,video,canvas{display:block;max-width:100%}
 .film--phone .film-scene>.kicker,.film--phone .film-scene>h2,.film--phone .film-scene>p,.film--phone .film-scene>.btn{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .film--phone .film-scene>h2{transition-delay:.12s}.film--phone .film-scene>p,.film--phone .film-scene>.btn{transition-delay:.26s}
 .film--phone .film-scene.in>*{opacity:1;transform:none}
-.cup--phone{height:auto}
+.cup.cup--phone{height:auto}
 .cup--phone .cup-stick{position:relative;height:auto;overflow:visible;padding:80px 0 56px}
 .cup--phone #cupC,.cup--phone .cup-poster,.cup--phone .rail,.cup--phone .cup-bg,.cup--phone .cup-glow,.cup--phone .cup-drag{display:none}
-.cup-v{display:block;width:100%;aspect-ratio:780/600;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.spin{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:-2px}
+.spin__stage{position:relative;aspect-ratio:640/492;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.cup-v{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cup-v[hidden]{display:none}
+.spin__hint{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .5s}
+.spin__hint span{color:var(--gold);display:inline-block;animation:spinh 1.6s ease-in-out infinite}.spin__hint span:last-child{animation-delay:.8s}
+@keyframes spinh{50%{transform:translateX(4px);opacity:.5}}
+.spin__hint.off{opacity:0}
+.spin__btn{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,231,211,.28);background:rgba(13,9,6,.45);color:var(--gold);font:inherit;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}
+.spin__btn--l{left:var(--pad)}.spin__btn--r{right:var(--pad)}
 .cup--phone .cup-txt{position:relative;inset:auto;transform:none;width:auto;padding:0 var(--pad);margin-top:4px}
 .cup--phone .steps{height:auto;margin-top:14px}
 .cup--phone .step{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;padding:22px 0;border-top:1px solid rgba(243,231,211,.12)}
 .cup--phone .step h2{font-size:clamp(40px,12vw,60px)}
+
+/* phone tap targets (>=44px) and hero clarity */
+@media (max-width:900px){
+ .logo{min-height:44px}
+ .stepper button{min-width:44px;min-height:44px}
+ .info li a{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}
+ .foot-in a,.res a.btn,.card-f a{min-height:44px;display:inline-flex;align-items:center}
+ .hero-v{image-rendering:auto}
+}

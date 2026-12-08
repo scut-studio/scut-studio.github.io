@@ -124,6 +124,7 @@ footer{padding:30px 20px 100px;color:var(--muted);font-size:13px;text-align:cent
 .eyebrow{color:#0e766e}
 
 .hero{position:relative}.arch{position:absolute;z-index:1;top:88px;left:20px;right:20px;height:170px;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(40,20,30,.35)}.arch video{width:100%;height:100%;object-fit:cover;display:block}.hero .wrap{position:relative;z-index:2}@media(min-width:800px){.arch{left:auto;right:6vw;top:110px;width:min(28vw,400px);height:min(70svh,620px)}}
+@media(max-width:900px),(pointer:coarse){#gl{display:none}}
 </style>
 </head>
 <body>
@@ -224,9 +225,9 @@ footer{padding:30px 20px 100px;color:var(--muted);font-size:13px;text-align:cent
     <div class="visit">
       <div class="map rv" id="map"></div>
       <div class="info rv">
-        <div><span>Адрес</span><span>пр. Достык, 112, 2 этаж<br>БЦ «Нур»</span></div>
+        <div><span>Адрес</span><span>пр. Достык, 000 (демо), 2 этаж<br>БЦ «Нур»</span></div>
         <div><span>Часы</span><span>Пн–Сб 9:00–20:00</span></div>
-        <div><span>Телефон</span><span>+7 700 000 00 00</span></div>
+        <div><span>Телефон</span><span>+7 708 728 78 32</span></div>
         <div><span>Парковка</span><span>бесплатная во дворе</span></div>
         <a class="btn ghost" href="https://2gis.kz/almaty" target="_blank" rel="noopener">Открыть в 2ГИС</a>
         <a class="btn wa" href="#" data-wa="Здравствуйте! Хочу записаться на консультацию в «Жемчуг»">Записаться в WhatsApp</a>
@@ -255,7 +256,7 @@ document.getElementById('gal').innerHTML=gl.map(([n,b,t],i)=>`<figure class="til
 mapSVG('map',{bg:'#dcebf6',park:'#bfe3d3',road:'#ffffff',txt:'#0b2742',pin:'#1a6fd0',s1:'пр. Достык',s2:'ул. Жолдасбекова',addr:'«Жемчуг»'});
 gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/77000000000?text='+encodeURIComponent(a.dataset.wa));
+document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/77087287832?text='+encodeURIComponent(a.dataset.wa));
 const fab=document.getElementById('fab');
 new IntersectionObserver(([e])=>fab.classList.toggle('show',!e.isIntersecting)).observe(document.getElementById('heroWa'));
 document.querySelectorAll('.rv').forEach(el=>{
@@ -275,12 +276,14 @@ function mapSVG(id,o){document.getElementById(id).innerHTML=`<svg viewBox="0 0 4
 
 </script>
 <script type="module">
-import * as THREE from './vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+/* phones: no WebGL, three.js is never requested */
+const lite=matchMedia('(max-width:900px),(pointer:coarse)').matches;
+const THREE=lite?null:await import('./vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const mobile=innerWidth<800;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=document.getElementById('gl');
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:true})}catch(e){console.warn('WebGL off',e)}
+if(THREE)try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:true})}catch(e){console.warn('WebGL off',e)}
 if(renderer){
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
 renderer.setSize(innerWidth,innerHeight);

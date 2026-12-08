@@ -42,13 +42,13 @@ const PICK={
  talk:[['Жасминовая жемчужина','Раскрывается в стекле, а разговор раскрывается вместе с ней.',2900],['Сүт шай','Казахский чай с молоком и маслом. Лучший повод задержаться.',1600],['Лапсанг Сушонг','Дымный, с характером. Будет о чём поговорить.',3400]]
 };
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
-const WA='77000000000';
+const WA='77087287832';
 
 /* ---------- smooth scroll ---------- */
 let lenis=null;
 const touch=matchMedia('(pointer:coarse)').matches;
 if(hasGsap)ScrollTrigger.config({ignoreMobileResize:true});
-if(window.Lenis&&!reduce&&!touch){   // phones: native iOS/Android momentum scroll is smoother than Lenis
+if(window.Lenis&&!reduce&&!touch&&!small){   // phones: native iOS/Android momentum scroll is smoother than Lenis
  lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
  if(hasGsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
  else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -66,7 +66,8 @@ const hv=$('#heroV');const startHero=()=>{hv.src=small?'assets/hero-m.mp4':'asse
 
 /* ---------- menu ---------- */
 const tabs=$('#tabs'),list=$('#list'),pvs=$$('#pv video'),cap=$('#pvCap');
-function loadVid(v){if(!v.src&&v.dataset.src){v.src=v.dataset.src+(small?'-m':'')+'.mp4';v.poster=v.dataset.poster}}
+const pm=p=>small?p.replace('hero-poster','hero-poster-m'):p;
+function loadVid(v){if(!v.src&&v.dataset.src){v.src=v.dataset.src+(small?'-m':'')+'.mp4';v.poster=pm(v.dataset.poster)}}
 function showCat(i){
  $$('.tab',tabs).forEach((t,j)=>t.setAttribute('aria-selected',j===i));
  const c=MENU[i];cap.textContent=c.k;
@@ -81,7 +82,7 @@ if(pvs[0])new IntersectionObserver(es=>pvs.forEach(v=>{if(!es[0].isIntersecting)
 
 /* ---------- lazy videos (cards, mist) ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVid(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
-$$('.card video').forEach(v=>{if(small){v.poster=v.dataset.poster}else io.observe(v)});   // phones: stills, not four decoders
+$$('.card video').forEach(v=>{if(small){v.poster=pm(v.dataset.poster)}else io.observe(v)});   // phones: stills, not four decoders
 const mv=$('#mistV');mv.dataset.src='assets/mist';mv.dataset.poster='assets/mist-poster.webp';io.observe(mv);
 const hio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?hv.play().catch(()=>{}):hv.pause()));hio.observe(hv);
 
@@ -139,8 +140,9 @@ function setup(){
  // mist text + parallax
  const mt=$('#mistT'),t=mt.textContent.trim();mt.innerHTML='<span class="sr-only">'+t+'</span>'+t.split(/(\s+)/).map(w=>/^\s+$/.test(w)?' ':`<span aria-hidden="true">${[...w].map(c=>`<i class="ch" style="font-style:normal">${c}</i>`).join('')}</span>`).join('');
  const chs=$$('.ch',mt);
- ScrollTrigger.create({trigger:'.mist',start:'top 60%',end:'center 40%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*chs.length);chs.forEach((c,i)=>c.classList.toggle('on',i<n))}});
- gsap.fromTo('.mist-v',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.mist',start:'top bottom',end:'bottom top',scrub:true}});
+ if(small){chs.forEach(c=>c.classList.add('on'))}   // phones: no scroll-scrubbed text or parallax, plain static text over the clip
+ else{ScrollTrigger.create({trigger:'.mist',start:'top 60%',end:'center 40%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*chs.length);chs.forEach((c,i)=>c.classList.toggle('on',i<n))}});
+ gsap.fromTo('.mist-v',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.mist',start:'top bottom',end:'bottom top',scrub:true}})}
  // horizontal sets (desktop only)
  ScrollTrigger.matchMedia({'(min-width:901px)':()=>{
   const tr=$('#track'),dist=()=>tr.scrollWidth-innerWidth+parseFloat(getComputedStyle(tr).paddingRight||0);

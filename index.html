@@ -50,6 +50,7 @@ h2{font:400 clamp(36px,5vw,64px)/1.05 'Cormorant Garamond',serif;margin-bottom:1
 .card h3{font:400 30px/1.1 'Cormorant Garamond',serif}
 .card p{color:var(--mute);font-size:14px}
 .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.grid3{grid-template-columns:repeat(3,1fr);gap:20px}.card.sm .meta{padding:14px 16px;flex-wrap:wrap;gap:6px 10px}.card.sm h3{font-size:22px}.card.sm p{font-size:13px}.card.sm .tag{font-size:11px}
 .offer{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
 .price{font:400 clamp(56px,7vw,92px)/1 'Cormorant Garamond',serif;color:var(--gold)}
 ul.list{list-style:none;display:grid;gap:14px;margin-top:8px}
@@ -65,7 +66,8 @@ footer{padding:40px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.on{opacity:1;transform:none}
-@media (max-width:820px){nav{display:none}.grid,.offer,.steps{grid-template-columns:1fr}.card.big{grid-column:auto}.card.big .shot{aspect-ratio:16/10}section{padding:80px 0}}
+@media (max-width:1100px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){nav{display:none}.grid,.grid3,.offer,.steps{grid-template-columns:1fr}.card.big{grid-column:auto}.card.big .shot{aspect-ratio:16/10}section{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){.hero::before{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -102,6 +104,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="card reveal" href="mirra-nail-brow/"><div class="shot"><img src="cards/mirra-nail-brow.webp" width="960" height="600" alt="Mirra" loading="lazy"></div><div class="meta"><div><h3>Mirra</h3><p>Ногти и брови</p></div><span class="tag">Красота</span></div></a>
       <a class="card reveal" href="tengri-treks/"><div class="shot"><img src="cards/tengri-treks.jpg" width="960" height="600" alt="Тенгри" loading="lazy"></div><div class="meta"><div><h3>Тенгри</h3><p>Треки и восхождения · подбор маршрута</p></div><span class="tag">Туризм</span></div></a>
       <a class="card reveal" href="for-ghost/"><div class="shot"><img src="cards/for-ghost.jpg" width="960" height="600" alt="Ghost barbershop" loading="lazy"></div><div class="meta"><div><h3>Ghost barbershop</h3><p>Барбершоп · демо-концепт</p></div><span class="tag">Барбершоп</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Архив</div>
+    <h2>Ещё работы</h2>
+    <p class="sub">Ещё десять демо-концептов: чайные, детейлинг, цветы, барбершоп, клиника. Все бизнесы вымышленные.</p>
+    <div class="grid grid3">
+      <a class="card sm reveal" href="cardamon-karak/"><div class="shot"><img src="cards/cardamon-karak.jpg" width="960" height="600" alt="Cardamon Karak" loading="lazy"></div><div class="meta"><div><h3>Cardamon Karak</h3><p>Карак-чай · пар собирается в стакан</p></div><span class="tag">Кафе</span></div></a>
+      <a class="card sm reveal" href="list-i-par/"><div class="shot"><img src="cards/list-i-par.jpg" width="960" height="600" alt="Лист &amp; Пар" loading="lazy"></div><div class="meta"><div><h3>Лист &amp; Пар</h3><p>Чайная · чашка из частиц</p></div><span class="tag">Чайная</span></div></a>
+      <a class="card sm reveal" href="shai-ui/"><div class="shot"><img src="cards/shai-ui.webp" width="960" height="600" alt="Алтын шай" loading="lazy"></div><div class="meta"><div><h3>Алтын шай</h3><p>Чайный дом · церемония в 4 шага</p></div><span class="tag">Чайная</span></div></a>
+      <a class="card sm reveal" href="blik-detailing/"><div class="shot"><img src="cards/blik-detailing.jpg" width="960" height="600" alt="БЛИК" loading="lazy"></div><div class="meta"><div><h3>БЛИК</h3><p>Детейлинг · расчёт цены за 10 секунд</p></div><span class="tag">Авто</span></div></a>
+      <a class="card sm reveal" href="mera-interiors/"><div class="shot"><img src="cards/mera-interiors.webp" width="960" height="600" alt="МЕРА" loading="lazy"></div><div class="meta"><div><h3>МЕРА</h3><p>Интерьеры · 3D-кресло</p></div><span class="tag">Дизайн</span></div></a>
+      <a class="card sm reveal" href="lisenok-kids/"><div class="shot"><img src="cards/lisenok-kids.jpg" width="960" height="600" alt="Лисёнок" loading="lazy"></div><div class="meta"><div><h3>Лисёнок</h3><p>Детский центр · лис-талисман</p></div><span class="tag">Дети</span></div></a>
+      <a class="card sm reveal" href="ostriyo-barbershop/"><div class="shot"><img src="cards/ostriyo-barbershop.jpg" width="960" height="600" alt="ОСТРИЁ" loading="lazy"></div><div class="meta"><div><h3>ОСТРИЁ</h3><p>Барбершоп · острый как бритва</p></div><span class="tag">Барбершоп</span></div></a>
+      <a class="card sm reveal" href="edelweiss-flowers/"><div class="shot"><img src="cards/edelweiss-flowers.jpg" width="960" height="600" alt="Эдельвейс" loading="lazy"></div><div class="meta"><div><h3>Эдельвейс</h3><p>Цветы · букеты с доставкой</p></div><span class="tag">Цветы</span></div></a>
+      <a class="card sm reveal" href="sana-studio/"><div class="shot"><img src="cards/sana-studio.webp" width="960" height="600" alt="Sana" loading="lazy"></div><div class="meta"><div><h3>Sana</h3><p>Студия · демо-концепт</p></div><span class="tag">Студия</span></div></a>
+      <a class="card sm reveal" href="zhemchug-dental/"><div class="shot"><img src="cards/zhemchug-dental.webp" width="960" height="600" alt="Жемчуг" loading="lazy"></div><div class="meta"><div><h3>Жемчуг</h3><p>Стоматология · запись онлайн</p></div><span class="tag">Клиника</span></div></a>
     </div>
   </div>
 </section>

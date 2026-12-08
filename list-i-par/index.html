@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Лист &amp; Пар — чайный дом в Алматы</title>
+<meta name="description" content="Пуэры, улуны и горные травы Заилийского Алатау.">
+<meta name="theme-color" content="#0d1712">
+<link rel="preload" as="image" href="phone/poster.jpg" media="(max-width:900px)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'14'%20fill%3D'%23d8b866'%2F%3E%3C%2Fsvg%3E">
+
+<link rel="preload" href="fonts/Manrope-cyrillic-2a0a41.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
+<script>
+/* PHONE GATE (sage rule 1): <=900px or touch -> no WebGL, no GSAP, no Lenis, no sticky. ?rec=1 forces the desktop path for the recorder. */
+var PHONE=matchMedia('(max-width:900px),(pointer:coarse)').matches&&!/[?&]rec=1/.test(location.search);
+document.documentElement.className=PHONE?'is-phone':'is-desk'+(/[?&]rec=1/.test(location.search)?' is-rec':'');
+var q=new URLSearchParams(location.search).get('accent');if(q)document.documentElement.style.setProperty('--accent',q);   /* live repaint for the client call: ?accent=%23ff5a8a */
+</script>
+<style>
+:root{--bg:#0d1712;--bg2:#15221b;--ink:#f1ead8;--muted:#a9b5a3;--accent:#d8b866;--accent2:#7fae7a;--on-accent:#1a1408;
+  --glass:color-mix(in srgb,var(--ink) 6%,transparent);--line:color-mix(in srgb,var(--ink) 14%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.is-phone #gl,.is-phone .cursor{display:none}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 55% at 72% 38%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main{position:relative;z-index:2}
+.cursor{position:fixed;z-index:50;width:14px;height:14px;border-radius:50%;background:var(--accent);pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s;left:0;top:0}
+.cursor.big{width:64px;height:64px}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:22px;align-items:center;padding:10px 12px 10px 22px;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);white-space:nowrap}
+.logo{font-family:Unbounded;font-weight:800;letter-spacing:-.02em;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.logo span{color:var(--accent)}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:720px){nav .links{display:none}nav{gap:12px}}
+section{position:relative;padding:120px 6vw}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:Unbounded;font-weight:800;letter-spacing:-.035em;line-height:.95}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;position:relative;isolation:isolate}
+.hero h1{font-size:clamp(44px,7vw,112px);max-width:8ch}
+.hero h1 .w{display:inline-block;animation:unblur 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}.hero h1 .w:nth-child(4){animation-delay:.36s}
+@keyframes unblur{from{filter:blur(14px);opacity:0;transform:translateY(30px)}to{filter:blur(0);opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;margin-top:34px}
+.hero p{max-width:420px;color:var(--muted);font-size:17px;line-height:1.55}
+.scrollhint{font-size:13px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:40px}
+/* phone hero: recorded loop of the desktop morph, muted, plays only while visible */
+.hv{display:none}
+.is-phone .hv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;background:var(--bg) url(phone/poster.jpg) center/cover no-repeat}
+.is-phone .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--bg) 70%,transparent) 62%,var(--bg))}
+.is-phone .scrollhint,.is-phone .deskonly{display:none}
+.story{min-height:100vh;display:grid;place-items:center;text-align:center}
+.story h2{font-size:clamp(32px,6vw,84px);max-width:16ch;margin:18px auto 0}
+.is-desk .story h2 .ch{opacity:.12}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:28px 22px;border-radius:22px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.stat b{font-family:Unbounded;font-size:clamp(32px,4vw,54px);display:block}.stat span{color:var(--muted);font-size:14px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}section{padding:80px 6vw}.story{min-height:auto;padding:60px 6vw}}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}.menu-head h2{font-size:clamp(34px,6vw,80px)}
+.panels{display:flex;gap:12px;height:460px}
+.panel{flex:1;position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:flex .7s cubic-bezier(.2,.8,.2,1);background:radial-gradient(90% 80% at 60% 30%,color-mix(in srgb,var(--g) 38%,transparent),transparent 70%),var(--bg2)}
+.panel:hover,.panel.open,.panel:focus-visible{flex:2.6}
+.panel .num{position:absolute;top:18px;left:22px;font-family:Unbounded;font-size:90px;font-weight:800;color:color-mix(in srgb,var(--ink) 8%,transparent)}
+.panel .info{position:absolute;left:22px;right:22px;bottom:22px}.panel h3{font-family:Unbounded;font-size:22px;letter-spacing:-.02em}
+.panel .desc{color:var(--muted);font-size:14px;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s .1s}
+.panel:hover .desc,.panel.open .desc,.panel:focus-visible .desc{max-height:120px;opacity:1;margin-top:8px}
+.panel .price{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent)}
+@media (max-width:900px){.panels{flex-direction:column;height:auto}.panel{min-height:150px}.panel:hover,.panel.open{flex:1}.panel .desc{max-height:120px;opacity:1;margin-top:8px}.panel .info{position:relative;left:auto;right:auto;bottom:auto;padding:26px 22px 22px}.panel .num{font-size:64px;top:10px;right:18px;left:auto}}
+.marquee{padding:40px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.track{display:flex;gap:48px;white-space:nowrap;font-family:Unbounded;font-size:clamp(26px,5vw,64px);font-weight:600;width:max-content}
+.is-phone .track{animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--accent)}
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:stretch}
+.card{padding:40px;border-radius:30px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.visit h2{font-size:clamp(34px,5vw,72px);margin:14px 0 22px}.visit p{color:var(--muted);line-height:1.6}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.hours div span:last-child{color:var(--muted);text-align:right}
+@media (max-width:900px){.visit{grid-template-columns:1fr}.card{padding:26px}}
+footer{padding:60px 6vw 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s}.fab:hover{transform:scale(1.08)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-60px;z-index:999;background:#fff;color:#000;padding:12px 16px;border-radius:10px;font:700 14px/1 system-ui}.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){.hero h1 .w{animation:none}.reveal{opacity:1;transform:none;transition:none}.is-phone .track{animation:none}}
+/* recorder: only the canvas on the brand background */
+.is-rec main,.is-rec nav,.is-rec .fab,.is-rec .cursor,.is-rec .grain,.is-rec .skip{display:none!important}
+html.is-rec{background-color:var(--bg);background-image:radial-gradient(70% 45% at 50% 30%,color-mix(in srgb,var(--accent) 20%,var(--bg)),var(--bg) 75%);background-attachment:fixed}.is-rec body{background:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">К содержимому</a>
+<div class="glow"></div><div class="grain"></div><div class="cursor" id="cursor"></div>
+<nav><a class="logo" href="#top">ЛИСТ<span>&amp;ПАР</span></a><div class="links"><a href="#menu">Чай</a><a href="#story">О нас</a><a href="#visit">Контакты</a></div><a class="btn" href="#visit" data-hover>Забронировать</a></nav>
+<main id="top">
+ <section class="hero"><video class="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="phone/loop.mp4"></video>
+  <span class="eyebrow">Чайный дом · Алматы · с 2021</span>
+  <h1 id="heroTitle"><span class="w">Ваша</span> <span class="w">чашка</span> <span class="w"><em>чая</em></span></h1>
+  <div class="sub"><p>Пуэры, улуны и горные травы Заилийского Алатау.<span class="deskonly"> Проведите курсором по чашке: она собрана из тысяч частиц.</span></p><div class="row" style="margin-top:0"><a class="btn" href="#menu" data-hover>Смотреть чайную карту</a><a class="btn ghost" href="#visit" data-hover>Как добраться</a></div></div>
+  <div class="scrollhint">↓ Листайте</div></section>
+ <section class="story" id="story"><div><span class="eyebrow">Наша история</span><h2 id="storyText">Мы завариваем чай так, чтобы первый глоток пах утром в горах, а не пакетиком.</h2></div></section>
+ <section><div class="stats"><div class="stat reveal"><b data-count="60" data-suffix="+">0</b><span>сортов чая</span></div><div class="stat reveal"><b data-count="3">0</b><span>метода заварки</span></div><div class="stat reveal"><b data-count="4.9" data-dec="1">0</b><span>рейтинг в 2ГИС</span></div><div class="stat reveal"><b data-count="120" data-suffix="+">0</b><span>гостей в день</span></div></div></section>
+ <section id="menu"><div class="menu-head"><div><span class="eyebrow">Чайная карта</span><h2 class="reveal">Три чая для первого раза</h2></div><p style="color:var(--muted);max-width:340px">Наведите на карточку, она раскроется. На телефоне всё открыто сразу.</p></div><div class="panels"><div class="panel open" data-hover tabindex="0" style="--g:var(--accent)"><span class="num">01</span><div class="info"><h3>Да Хун Пао</h3><p class="desc">Тёмный утёсный улун с нотами жареного ореха и мёда. Заваривается пять раз.</p><span class="price">2 400 ₸</span></div></div><div class="panel" data-hover tabindex="0" style="--g:var(--accent2)"><span class="num">02</span><div class="info"><h3>Горный сбор</h3><p class="desc">Чабрец, мята и шиповник с предгорий. Бодрит без кофеина.</p><span class="price">1 800 ₸</span></div></div><div class="panel" data-hover tabindex="0" style="--g:var(--ink)"><span class="num">03</span><div class="info"><h3>Молочный улун</h3><p class="desc">Сливочный, мягкий, на один выдох. Подаём с алматинским мёдом.</p><span class="price">2 100 ₸</span></div></div></div></section>
+ <div class="marquee"><div class="track" id="track"><span>Церемония заварки</span><span>Чай на вынос</span><span>Подарочные наборы</span><span>Тихий зал</span><span>Церемония заварки</span><span>Чай на вынос</span><span>Подарочные наборы</span><span>Тихий зал</span></div></div>
+ <section id="visit"><div class="visit"><div class="card reveal"><span class="eyebrow">Ждём в гости</span><h2>Стол у окна и чайник на двоих</h2><p>Напишите в WhatsApp: забронируем стол и подберём чай под настроение.</p><div class="row"><a class="btn" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB." data-hover>Написать в WhatsApp</a><a class="btn ghost" href="tel:+77087287832" data-hover>+7 708 728 78 32</a></div></div><div class="card hours reveal"><span class="eyebrow">Часы работы</span><div><span>Пн — Пт</span><span>10:00 — 22:00</span></div><div><span>Сб — Вс</span><span>11:00 — 23:00</span></div><div><span>Адрес</span><span>Алматы (демо)</span></div><div><span>Instagram</span><span>@demo.studio (демо)</span></div></div></div></section>
+ <footer><span>© 2026 Лист &amp; Пар — вымышленный чайный дом, демо-проект</span><span>Алматы · демо</span></footer>
+</main>
+<a class="fab" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB." aria-label="WhatsApp" data-hover><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+<script id="hero-config" type="application/json">{"slug":"list-i-par","lang":"ru","fonts":"family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700","brand":{"title":"Лист & Пар — чайный дом в Алматы","logo":"ЛИСТ","logoAccent":"&ПАР","city":"Алматы · демо"},"colors":{"bg":"#0d1712","bg2":"#15221b","ink":"#f1ead8","muted":"#a9b5a3","accent":"#d8b866","accent2":"#7fae7a","onAccent":"#1a1408"},"shapes":[{"type":"image","src":"assets/teacup.png","size":4.3,"height":3.1,"depth":0.6},{"type":"procedural","name":"mountain"},{"type":"procedural","name":"ring"}],"particles":{"count":22000,"size":2.2,"alpha":0.85,"blend":"add"},"text":{"nav":{"menu":"Чай","about":"О нас","contacts":"Контакты","cta":"Забронировать"},"hero":{"eyebrow":"Чайный дом · Алматы · с 2021","title":[{"t":"Ваша"},{"t":"чашка"},{"t":"чая","em":true}],"lead":"Пуэры, улуны и горные травы Заилийского Алатау.","cta1":"Смотреть чайную карту","cta2":"Как добраться","hint":"↓ Листайте","cursorHint":"Проведите курсором по чашке: она собрана из тысяч частиц."},"story":{"eyebrow":"Наша история","text":"Мы завариваем чай так, чтобы первый глоток пах утром в горах, а не пакетиком."},"stats":[{"v":60,"suffix":"+","label":"сортов чая"},{"v":3,"label":"метода заварки"},{"v":4.9,"dec":1,"label":"рейтинг в 2ГИС"},{"v":120,"suffix":"+","label":"гостей в день"}],"menu":{"eyebrow":"Чайная карта","title":"Три чая для первого раза","note":"Наведите на карточку, она раскроется. На телефоне всё открыто сразу.","items":[{"title":"Да Хун Пао","desc":"Тёмный утёсный улун с нотами жареного ореха и мёда. Заваривается пять раз.","price":"2 400 ₸","art":"accent"},{"title":"Горный сбор","desc":"Чабрец, мята и шиповник с предгорий. Бодрит без кофеина.","price":"1 800 ₸","art":"accent2"},{"title":"Молочный улун","desc":"Сливочный, мягкий, на один выдох. Подаём с алматинским мёдом.","price":"2 100 ₸","art":"ink"}]},"marquee":["Церемония заварки","Чай на вынос","Подарочные наборы","Тихий зал"],"visit":{"eyebrow":"Ждём в гости","title":"Стол у окна и чайник на двоих","text":"Напишите в WhatsApp: забронируем стол и подберём чай под настроение.","waLabel":"Написать в WhatsApp","waText":"Здравствуйте! Хочу забронировать стол.","phone":"77087287832","phoneLabel":"+7 708 728 78 32","rowsTitle":"Часы работы","rows":[["Пн — Пт","10:00 — 22:00"],["Сб — Вс","11:00 — 23:00"],["Адрес","Алматы (демо)"],["Instagram","@demo.studio (демо)"]]},"footer":"© 2026 Лист & Пар — вымышленный чайный дом, демо-проект"}}</script>
+<script>
+(function(){
+ /* shared, light: reveal / counters / panels (CSS transitions + IntersectionObserver, no GSAP) */
+ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ [].forEach.call(document.querySelectorAll('.reveal'),function(el){io.observe(el)});
+ var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var b=e.target,end=+b.dataset.count,dec=+(b.dataset.dec||0),suf=b.dataset.suffix||'',t0=performance.now();
+  function fmt(v){return v.toFixed(dec).replace('.',',')+suf}
+  if(reduce){b.textContent=fmt(end);return}
+  (function s(n){var k=Math.min(1,(n-t0)/1800),v=end*(1-Math.pow(1-k,3));b.textContent=fmt(v);if(k<1)requestAnimationFrame(s)})(t0)})},{threshold:.4});
+ [].forEach.call(document.querySelectorAll('[data-count]'),function(b){cio.observe(b)});
+ var ps=document.querySelectorAll('.panel');[].forEach.call(ps,function(p){function open(){[].forEach.call(ps,function(q){q.classList.toggle('open',q===p)})}p.addEventListener('mouseenter',open);p.addEventListener('focus',open)});
+ if(PHONE){ /* loop video: autoplay muted, only while on screen */
+  var v=document.querySelector('.hv');v.src=v.dataset.src;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!reduce)v.play().catch(function(){})}else v.pause()})}).observe(v)
+ } else { /* desktop: GSAP + three.js loaded only now */
+  var s1=document.createElement('script');s1.src='vendor/gsap/gsap.min.js';s1.onload=function(){var s2=document.createElement('script');s2.src='vendor/gsap/ScrollTrigger.min.js';s2.onload=function(){var m=document.createElement('script');m.type='module';m.src='engine.js';document.head.appendChild(m)};document.head.appendChild(s2)};document.head.appendChild(s1)
+ }
+})();
+</script>
+</body>
+</html>

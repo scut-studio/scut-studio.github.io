@@ -155,6 +155,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .eyebrow{color:var(--gold)}
 
 .hero{position:relative;isolation:isolate}.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.62}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,43,45,.6),rgba(15,43,45,.3) 40%,rgb(15,43,45))}
+@media(max-width:900px),(pointer:coarse){#gl{display:none}}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
       <div class="info rv">
         <div><span>Адрес</span><span>мкр. Самал-2, д. 33<br>ЖК «Тау», 1 этаж</span></div>
         <div><span>Часы</span><span>Пн–Сб 8:00–21:00<br>Вс 10:00–18:00</span></div>
-        <div><span>Телефон</span><span>+7 700 000 00 00</span></div>
+        <div><span>Телефон</span><span>+7 708 728 78 32</span></div>
         <div><span>Парковка</span><span>во дворе, бесплатно</span></div>
         <a class="btn ghost" href="https://2gis.kz/almaty" target="_blank" rel="noopener">Открыть в 2ГИС</a>
         <a class="btn wa" href="#" data-wa="Здравствуйте! Хочу записаться на пробное занятие в студию «Сана»">Записаться в WhatsApp</a>
@@ -274,7 +275,7 @@ const S=[
 const dn=[...Array(7)].map((_,i)=>{const d=new Date(2026,10,23+i);return d.getDate()});
 let day=0;
 const sp=n=>n===0?'мест нет':n<=2?'осталось '+n:n+' мест';
-const wa=t=>'https://wa.me/77000000000?text='+encodeURIComponent(t);
+const wa=t=>'https://wa.me/77087287832?text='+encodeURIComponent(t);
 function renderDay(first){
   document.getElementById('tb').innerHTML=S[day].map(([t,c,k,l,n])=>`<tr><td class="t">${t}</td><td class="n">${C[c]}</td><td class="c">${T[k]}</td><td class="l">${l}<span class="m ${n===0?'full':n<=2?'few':''}"> · ${sp(n)}</span></td><td class="s ${n===0?'full':n<=2?'few':''}">${sp(n)}</td><td class="b"><a class="btn ${n===0?'ghost':''}" href="${wa('Здравствуйте! Хочу записаться: '+full[day]+', '+t+', '+C[c]+(n===0?' (в лист ожидания)':''))}">${n===0?'В лист ожидания':'Записаться'}</a></td></tr>`).join('');
   if(!first&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.from('#tb tr',{opacity:0,y:18,duration:.45,stagger:.06,ease:'power2.out'});
@@ -298,7 +299,7 @@ document.getElementById('gal').innerHTML=objs.map(([n,c,s])=>`<figure class="til
 mapSVG('map',{bg:'#143538',park:'#1d4a4a',road:'#2b5b5c',txt:'#fdf1e6',pin:'#ff6f4e',s1:'мкр. Самал-2',s2:'ул. Мендыкулова',addr:'«Сана»'});
 gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/77000000000?text='+encodeURIComponent(a.dataset.wa));
+document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/77087287832?text='+encodeURIComponent(a.dataset.wa));
 const fab=document.getElementById('fab');
 new IntersectionObserver(([e])=>fab.classList.toggle('show',!e.isIntersecting)).observe(document.getElementById('heroWa'));
 document.querySelectorAll('.rv').forEach(el=>{
@@ -318,12 +319,14 @@ function mapSVG(id,o){document.getElementById(id).innerHTML=`<svg viewBox="0 0 4
 
 </script>
 <script type="module">
-import * as THREE from './vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+/* phones: no WebGL, three.js is never requested */
+const lite=matchMedia('(max-width:900px),(pointer:coarse)').matches;
+const THREE=lite?null:await import('./vendor/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const mobile=innerWidth<800;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=document.getElementById('gl');
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true})}catch(e){console.warn('WebGL off',e)}
+if(THREE)try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true})}catch(e){console.warn('WebGL off',e)}
 if(renderer){
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
 renderer.setSize(innerWidth,innerHeight);

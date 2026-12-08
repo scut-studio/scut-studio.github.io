@@ -9,7 +9,9 @@
 <meta property="og:title" content="Алтын шай — чайный дом в Алматы">
 <meta property="og:description" content="60 сортов листа, церемония и дастархан. Демо-концепт.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp" fetchpriority="high">
+<script>if(matchMedia('(max-width:900px)').matches)document.documentElement.classList.add('is-phone')</script>
+<link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp" fetchpriority="high" media="(min-width:901px)">
+<link rel="preload" as="image" href="assets/hero-poster-m.webp" type="image/webp" fetchpriority="high" media="(max-width:900px)">
 <link rel="preload" href="fonts/CormorantGaramond-cyrillic-44d82a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -35,13 +37,14 @@
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
   <a href="#ceremony">Церемония</a><a href="#menu">Чайная карта</a><a href="#sets">Сеты</a><a href="#pick">Подбор чая</a><a href="#book">Бронь стола</a>
-  <p>Алматы · 11:00–23:00<br>+7 700 000 00 00</p>
+  <p>Алматы · 11:00–23:00<br>+7 708 728 78 32</p>
 </div>
 
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <video class="hero-v" id="heroV" muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true"></video>
+  <video class="hero-v" id="heroV" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <script>document.getElementById('heroV').poster=document.documentElement.classList.contains('is-phone')?'assets/hero-poster-m.webp':'assets/hero-poster.webp'</script>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <p class="eyebrow"><span>Чайный дом</span><i></i><span>Алматы</span><i></i><span>11:00–23:00</span></p>
@@ -92,7 +95,7 @@
     <div class="cup-glow"></div>
     <div class="cup-bg" aria-hidden="true">ШАЙ</div>
     <canvas id="cupC" aria-label="3D-модель фарфоровой чашки, вращается при прокрутке" role="img"></canvas>
-    <picture><source media="(max-width:900px)" srcset="assets/cup-poster-m.webp"><img class="cup-poster" src="assets/cup-poster.webp" alt="" width="1440" height="900"></picture>
+    <picture><source media="(max-width:900px)" srcset="assets/cup-poster-m.webp"><img class="cup-poster" src="assets/cup-poster.webp" alt="" width="1440" height="900" loading="lazy"></picture>
     <div class="cup-txt">
       <p class="eyebrow"><span>Церемония</span><i></i><span id="stepNo">01 / 04</span></p>
       <div class="steps">
@@ -176,7 +179,7 @@
       <ul class="info">
         <li><span>Адрес</span>Алматы, ул. Примерная, 12 (демо-адрес)</li>
         <li><span>Часы</span>Ежедневно 11:00–23:00</li>
-        <li><span>Телефон</span><a href="tel:+77000000000">+7 700 000 00 00</a></li>
+        <li><span>Телефон</span><a href="tel:+77087287832">+7 708 728 78 32</a></li>
         <li><span>Instagram</span>@altyn.shai.demo</li>
       </ul>
     </div>
@@ -208,11 +211,16 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
+<script>
+/* Phones (html.is-phone, set in <head>) get only native scroll + short videos: Lenis, three.js/cup.js, film.js and the
+   150 desktop frames are never requested. Desktop keeps the scroll-film and the 3D cup exactly as before. */
+if(!document.documentElement.classList.contains('is-phone'))document.write('<script src="vendor/lenis.min.js"><\/script>');
+</script>
 <script src="app.js"></script>
-<script type="module" src="cup.js"></script>
-<script src="phone.js"></script>
-<script src="film.js"></script>
-<script>if(!document.documentElement.classList.contains('is-phone'))Film.init({root:'#film',desktop:{dir:'frames/d/',count:150,ext:'webp'},mobile:{dir:'frames/m/',count:100,ext:'webp'},poster:'frames/poster.webp',fallbackVideo:'frames/fallback-m.mp4',scrollVh:{desktop:600,mobile:450}});window.ScrollTrigger&&requestAnimationFrame(()=>ScrollTrigger.refresh());</script>
+<script>
+if(document.documentElement.classList.contains('is-phone'))document.write('<script src="phone.js"><\/script>');
+else document.write('<script type="module" src="cup.js"><\/script><script src="film.js"><\/script><script>Film.init({root:"#film",desktop:{dir:"frames/d/",count:150,ext:"webp"},mobile:{dir:"frames/m/",count:100,ext:"webp"},poster:"frames/poster.webp",fallbackVideo:"frames/fallback-m.mp4",scrollVh:{desktop:600,mobile:450}})<\/script>');
+window.ScrollTrigger&&requestAnimationFrame(()=>ScrollTrigger.refresh());
+</script>
 </body>
 </html>
