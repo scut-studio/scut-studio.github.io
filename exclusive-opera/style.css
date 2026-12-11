@@ -192,3 +192,12 @@ figcaption{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:up
  #hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){.js .rv,.words span{transition:none!important;opacity:1!important;transform:none!important}.mouse i,#hint svg{animation:none}html.dk{scroll-behavior:auto}}
+
+/* 2026-12-11: contrast (axe) and 44px tap targets */
+.lbl{color:#5b616c}
+.nav a{padding:14px 0}
+.nav a::after{bottom:10px}
+.h2 .cap{color:#5b616c}
+#page .tan .side,#page .tan figcaption{color:#1f170f;opacity:1}
+#page .tan .kick,#page .tan li{color:#1f170f}
+.fine.dk{color:#4f4c48;opacity:1}

@@ -7,10 +7,11 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = 24, vessels = [];
 const row = document.getElementById('p-row');
 const st0 = document.getElementById('stage'); if (st0) st0.remove();
+/* one h1: the desktop #brand left with #stage, so the phone brand becomes the h1 */
+const pb = document.getElementById('p-brand'); if (pb) { const h1 = document.createElement('h1'); h1.className = pb.className; h1.innerHTML = pb.innerHTML; pb.replaceWith(h1); }
 /* row stills */
 let pending = $$('img[data-src]', row).length;
-$$('img[data-src]', row).forEach(im => { im.onload = im.onerror = () => { if (--pending <= 0) row.classList.add('in'); }; im.src = im.dataset.src; });
-setTimeout(() => row.classList.add('in'), 1500);
+row.classList.add('in');
 
 /* product sections: room plate laid out like object-fit:cover with 1.05 overscan, centred at 61% */
 function placeVessel(v) {

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Кармин: свежие ягоды и смузи в Алматы (демо-концепт, выдуманная компания)</title>
-<meta name="description" content="Клубника, малина, голубика, ежевика, смородина и черешня с ферм Алматинской области. Доставка по Алматы за 90 минут. Демо-концепт, компания и данные вымышлены.">
+<title>Кармин: ягоды с фермы и доставка по Алматы (демо)</title>
+<meta name="description" content="Клубника, малина, голубика, ежевика и черешня с ферм Алматинской области. Доставка по Алматы за 90 минут. Демо-концепт.">
 <meta property="og:title" content="Кармин: свежие ягоды в Алматы (демо-концепт)">
 <meta property="og:description" content="Ягоды с ферм Алматинской области и доставка за 90 минут. Компания вымышлена.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://scut-studio.github.io/karmin/og.jpg"><link rel="canonical" href="https://scut-studio.github.io/karmin/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://scut-studio.github.io/karmin/og.jpg">
 <meta name="theme-color" content="#fbe6e2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='23' r='13' fill='%23c1123c'/%3E%3Cpath d='M20 11c-5-5-10-3-12 0 4 0 8 1 12 0zm0 0c5-5 10-3 12 0-4 0-8 1-12 0z' fill='%23386641'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -141,6 +141,36 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
 .is-phone .hero__side p{color:var(--ink)}
 .is-phone .hero__side .join{margin-top:16px}
 
+
+/* price list with berry cutouts + visit info */
+.prices{list-style:none;margin-top:20px;max-width:460px}
+.prices li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;column-gap:14px;padding:8px 0;border-top:1px solid rgba(122,66,88,.22);font-size:clamp(14px,1.05vw,16px)}
+.prices img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(80,0,30,.25))}
+.prices span{font-weight:600}.prices small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.prices b{font-weight:700;white-space:nowrap}
+.s2 .prices li{border-color:rgba(255,240,238,.3)}.s2 .prices small{color:rgba(255,240,238,.85)}
+.note{margin-top:14px}
+.info{margin-top:20px;max-width:460px;font-size:clamp(14px,1.05vw,16px)}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(122,66,88,.22)}
+.info dt{color:var(--muted);font-weight:500}.info dd{font-weight:600}
+.info a{border-bottom:1.5px solid var(--honey);display:inline-block;padding:10px 0;margin:-10px 0}
+.demo a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 2px;margin:-12px 0}
+.nav__cta,.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.s1 .text{top:22vh}.s3 .text{top:20vh}.s2 .text{top:14vh}
+.m .hero h1{font-size:7.6vw;padding:0 18px;text-shadow:0 0 18px rgba(255,240,243,.95),0 0 4px rgba(255,240,243,.9)}
+.is-phone .bs{bottom:auto;height:100vh;height:100svh}
+.is-phone .s1 .text,.is-phone .s2 .text,.is-phone .s3 .text{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:0 18px;z-index:5}
+.is-phone .s1{padding-top:44svh;padding-bottom:8svh}
+.is-phone .s3{padding-top:50svh;padding-bottom:8svh}
+.is-phone .s2{padding-top:12svh;padding-bottom:8svh}
+.is-phone .prices,.is-phone .info{background:rgba(255,244,241,.9);border-radius:14px;padding:4px 14px}
+.is-phone .s2 .prices,.is-phone .s2 .note{background:rgba(42,6,24,.62)}
+.is-phone .s2 .note{padding:10px 14px;border-radius:12px}
+.is-phone .foot{min-height:0;height:auto;padding:14vh 0 0}
+.is-phone .foot .cta{position:relative;top:auto;left:auto;transform:none;margin:0 auto}
+.is-phone .foot .brand,.is-phone .foot .cols{position:relative;left:auto;right:auto;bottom:auto;padding:0 18px;z-index:5}
+.is-phone .foot .brand{margin-top:36svh}.is-phone .foot .cols{margin:18px 0 70px}
+.is-phone .foot .bs{height:100svh;top:0}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
@@ -162,7 +192,7 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
 <nav class="nav" aria-label="Главное меню">
   <a class="logo" href="#top" aria-label="Кармин, на главную"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="13" fill="#c1123c"/><path d="M20 11c-5-5-10-3-12 0 4 0 8 1 12 0zm0 0c5-5 10-3 12 0-4 0-8 1-12 0z" fill="#386641"/><circle cx="15" cy="20" r="1.6" fill="#ffd3da"/><circle cx="24" cy="26" r="1.6" fill="#ffd3da"/><circle cx="19" cy="29" r="1.4" fill="#ffd3da"/></svg></a>
   <div class="nav__links"><a href="#about">Ягоды и цены</a><a href="#contact">Контакты</a></div>
-  <a class="nav__cta" href="#contact">Заказать</a>
+  <a class="nav__cta" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%8F%D0%B3%D0%BE%D0%B4%D1%8B" rel="noopener">Заказать</a>
 </nav>
 
 <canvas id="flock" aria-hidden="true"></canvas>
@@ -173,7 +203,7 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
    <h1 data-speed="0.55"><span class="line"><span>Ягоды с фермы</span></span><span class="line"><span>в Алматы за 90 минут</span></span></h1>
    <div class="hero__side">
      <p>Клубника, малина, голубика, ежевика, смородина и черешня с ферм Алматинской области. Собираем утром, привозим к обеду.</p>
-     <a class="join" href="#contact"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Заказать ягоды</a>
+     <a class="join" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%8F%D0%B3%D0%BE%D0%B4%D1%8B" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Заказать ягоды</a>
    </div>
  </section>
 
@@ -181,7 +211,8 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
    <div class="num reveal" aria-hidden="true">01</div>
    <div class="text">
      <h2 class="title reveal d1">Три ягоды<br>на каждый<br>день</h2>
-     <p class="copy reveal d2">Клубника 2 900 ₸ за 500 г, малина 3 200 ₸ за 250 г, голубика 3 600 ₸ за 250 г. Клубнику и малину собирают на ферме «Тау-Бак» под Талгаром, голубику на ферме «Иссык-Жидек». Сезон: клубника июнь–июль, малина июль–сентябрь, голубика июль–август.</p>
+     <p class="copy reveal d2">Клубнику и малину собирают под Талгаром, голубику у Иссыка. Утром с куста, к обеду у вас.</p>
+     <ul class="prices reveal d3" aria-label="Цены на ягоды"><li><img src="assets/thumbs/strawA.webp" width="88" height="88" alt="" loading="lazy"><span>Клубника<small>500 г · июнь-июль</small></span><b>2 900 ₸</b></li><li><img src="assets/thumbs/raspberry.webp" width="88" height="88" alt="" loading="lazy"><span>Малина<small>250 г · июль-сентябрь</small></span><b>3 200 ₸</b></li><li><img src="assets/thumbs/blue2.webp" width="88" height="88" alt="" loading="lazy"><span>Голубика<small>250 г · июль-август</small></span><b>3 600 ₸</b></li></ul>
    </div>
    <img class="bs" src="phone/berry1.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
@@ -190,28 +221,35 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
    <div class="text">
      <div class="num reveal" aria-hidden="true">02</div>
      <h2 class="title reveal d1">Сад в корзинах<br>и стаканах</h2>
-     <p class="copy reveal d2">Ежевика 3 400 ₸ за 250 г с фермы «Каскелен-Бери», чёрная смородина 2 200 ₸ за 500 г, черешня 4 500 ₸ за килограмм. Смузи «Кармин» из клубники, малины и голубики: 1 800 ₸ за 400 мл. Зимой берём ягоды шоковой заморозки из собственного урожая.</p>
+     <p class="copy reveal d2">Ежевика, черешня и ягодная корзина на неделю. Зимой та же ягода, только шоковой заморозки.</p>
+     <ul class="prices reveal d3" aria-label="Цены: корзины и смузи"><li><img src="assets/thumbs/blackberry.webp" width="88" height="88" alt="" loading="lazy"><span>Ежевика<small>250 г · август-сентябрь</small></span><b>3 400 ₸</b></li><li><img src="assets/thumbs/cherry.webp" width="88" height="88" alt="" loading="lazy"><span>Черешня<small>1 кг · июнь-июль</small></span><b>4 500 ₸</b></li><li><img src="assets/thumbs/strawPile.webp" width="88" height="88" alt="" loading="lazy"><span>Корзина «Кармин»<small>2 кг: клубника, малина, голубика, ежевика</small></span><b>12 900 ₸</b></li></ul>
+     <p class="copy reveal d3 note">Смузи «Кармин», 400 мл: 1 800 ₸. Только в лавке.</p>
    </div>
    <img class="bs" src="phone/berry2.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 
- <section class="s3" data-theme="light">
+ <section class="s3" id="visit" data-theme="light">
    <div class="text">
      <div class="num reveal" aria-hidden="true">03</div>
      <h2 class="title reveal d1">Заказ в день<br>сбора урожая</h2>
-     <p class="copy reveal d2">Доставка по Алматы за 90 минут: 1 500 ₸, бесплатно от 12 000 ₸. Лавка работает каждый день с 08:00 до 20:00. Адрес: Алматы, точный адрес в демо не указан. Телефон <a href="tel:+77087287832">+7 708 728 78 32</a>.</p>
+     <p class="copy reveal d2">Пишете в WhatsApp до 14:00, получаете ягоды в тот же день. Курьер везёт в термосумке, ягоды не мнутся.</p>
+     <dl class="info reveal d3">
+      <div><dt>Доставка</dt><dd>По Алматы за 90 минут, 1 500 ₸; от 12 000 ₸ бесплатно</dd></div>
+      <div><dt>Лавка</dt><dd>Алматы, ежедневно 08:00-20:00</dd></div>
+      <div><dt>Заказ</dt><dd><a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%8F%D0%B3%D0%BE%D0%B4%D1%8B" rel="noopener">WhatsApp +7 708 728 78 32</a></dd></div>
+     </dl>
    </div>
    <img class="bs" src="phone/berry3.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 
  <section class="foot" id="contact" data-theme="light">
-   <div class="cta"><h2 class="title reveal">Напишите, какие ягоды вам нужны</h2><a class="join reveal d1" href="tel:+77087287832"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Позвонить +7 708 728 78 32</a></div>
+   <div class="cta"><h2 class="title reveal">Напишите, какие ягоды вам нужны</h2><a class="join reveal d1" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%8F%D0%B3%D0%BE%D0%B4%D1%8B" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Написать в WhatsApp</a></div>
    <div class="brand reveal"><strong>Кармин</strong><span>Ягодная ферма и лавка в Алматы</span></div>
    <div class="cols reveal d1">
      <div><a href="#about">Ягоды и цены</a><a href="#access">Смузи</a></div>
-     <div><a href="tel:+77087287832">Позвонить</a><a href="#top">Наверх</a></div>
+     <div><a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%8F%D0%B3%D0%BE%D0%B4%D1%8B" rel="noopener">WhatsApp</a><a href="#top">Наверх</a></div>
    </div>
-   <p class="demo">Демо-концепт. Компания и данные вымышлены.</p>
+   <p class="demo">Демо-концепт <a href="https://scut-studio.github.io/" rel="noopener">Scut Studio</a>: компания вымышленная. <a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener">Хочу такой сайт</a></p>
    <img class="bs" src="phone/berry4.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 </main>

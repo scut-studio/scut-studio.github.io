@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Нектар: магазин мёда в Алматы (демо-концепт)</title><link rel="canonical" href="https://scut-studio.github.io/nectar-motion/"><meta property="og:image" content="https://scut-studio.github.io/nectar-motion/og.jpg">
-<meta name="description" content="Горный, гречишный, разнотравье и мёд в сотах. Демо-концепт сайта для магазина мёда. Адрес, контакты и цены условные.">
+<meta name="description" content="Горный, гречишный, разнотравье и мёд в сотах с пасек Алматинской области. Дегустация, доставка по Алматы в день заказа.">
 <meta property="og:title" content="Нектар: магазин мёда в Алматы (демо-концепт)">
 <meta property="og:description" content="Мёд и пчелопродукты в Алматы. Демо-концепт, не официальный сайт.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://scut-studio.github.io/nectar-motion/og.jpg">
 <meta name="theme-color" content="#f3e3bd">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z' fill='%23e59a12'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -150,6 +150,30 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
 .is-phone .hero__side p{color:var(--ink)}
 .is-phone .hero__side .join{margin-top:16px}
 
+
+/* price list + visit info */
+.prices{list-style:none;margin-top:22px;max-width:440px;font-size:clamp(14px,1.05vw,16px)}
+.prices li{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:9px 0;border-top:1px solid rgba(106,77,39,.25)}
+.prices li span{font-weight:600}.prices li b{font-weight:700;text-align:right;white-space:nowrap}
+.prices li small{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:1px}
+.s2 .prices li{border-color:rgba(255,244,214,.28)}.s2 .prices li small{color:rgba(255,244,214,.82)}
+.info{margin-top:22px;max-width:440px;font-size:clamp(14px,1.05vw,16px)}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(106,77,39,.25)}
+.info dt{color:var(--muted);font-weight:500}.info dd{font-weight:600}
+.info a{border-bottom:1.5px solid var(--honey);display:inline-block;padding:10px 0;margin:-10px 0}
+.demo a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 2px;margin:-12px 0}
+.s1 .text{top:24vh}.s3 .text{top:20vh}.s2 .text{top:16vh}
+.m .s1 .text,.m .s3 .text{bottom:6vh}
+.is-phone .s1 .text,.is-phone .s2 .text,.is-phone .s3 .text{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:0 18px;z-index:5}
+.is-phone .bs{bottom:auto;height:100vh;height:100svh}
+.is-phone .s1{padding-top:57svh;padding-bottom:8svh}
+.is-phone .s3{padding-top:50svh;padding-bottom:8svh}
+.is-phone .s2{padding-top:14svh;padding-bottom:8svh}
+.is-phone .s2 .prices{margin-top:36svh}
+.is-phone .prices,.is-phone .info{background:rgba(255,244,214,.82);border-radius:14px;padding:4px 14px}
+.is-phone .s2 .prices{background:rgba(35,16,0,.55)}
+.nav__cta,.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.is-phone .loaded .hero__side,.is-phone.loaded .hero__side{animation-delay:.1s;animation-duration:.6s}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
@@ -169,8 +193,8 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
 
 <nav class="nav" aria-label="Главное меню">
   <a class="logo" href="#top" aria-label="Нектар, на главную"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/></svg></a>
-  <div class="nav__links"><a href="#about">О нашем мёде</a><a href="#contact">Контакты</a></div>
-  <a class="nav__cta" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener">Хочу такой сайт</a>
+  <div class="nav__links"><a href="#about">Мёд и цены</a><a href="#visit">Магазин</a></div>
+  <a class="nav__cta" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%91%D0%B4" rel="noopener">Заказать</a>
 </nav>
 
 <canvas id="bee" aria-hidden="true"></canvas>
@@ -179,10 +203,10 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
  <section class="hero" id="top" data-theme="light">
    <video class="hv" muted loop playsinline preload="metadata" poster="phone/poster.jpg" aria-hidden="true" tabindex="-1"></video>
    <h1 data-speed="0.55"><span class="line"><span>Настоящий мёд</span></span><span class="line"><span>в центре Алматы</span></span></h1>
-   <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8" src="assets/cosmos.webp" width="1024" height="1024" alt="">
+   <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8" src="assets/cosmos.webp" width="1024" height="1024" alt="" loading="lazy">
    <div class="hero__side">
-     <p>Горный, гречишный, разнотравье и мёд в сотах. Демо-концепт магазина мёда.</p>
-     <a class="join" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Хочу такой сайт</a>
+     <p>Горный, гречишный, разнотравье и мёд в сотах с пасек Алматинской области. Доставка по городу в день заказа.</p>
+     <a class="join" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%91%D0%B4" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Заказать в WhatsApp</a>
    </div>
  </section>
 
@@ -191,7 +215,13 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
    <div class="num reveal" aria-hidden="true">01</div>
    <div class="text">
      <h2 class="title reveal d1">Четыре вида<br>мёда<br>на полке</h2>
-     <p class="copy reveal d2">Горный мёд, разнотравье с подсолнухом, гречишный и мёд в сотах. Цены в демо условные: на сайте клиента здесь будет ваш прайс.</p>
+     <p class="copy reveal d2">Качаем сами, без подогрева и сиропа. Перед покупкой можно попробовать каждый.</p>
+     <ul class="prices reveal d3" aria-label="Цены на мёд">
+      <li><span>Горный, Жетысу</span><b>4 500 ₸</b><small>0,5 кг</small></li>
+      <li><span>Разнотравье</span><b>3 800 ₸</b><small>0,5 кг</small></li>
+      <li><span>Гречишный</span><b>4 200 ₸</b><small>0,5 кг</small></li>
+      <li><span>Мёд в сотах</span><b>6 500 ₸</b><small>рамка 400 г</small></li>
+     </ul>
    </div>
    <img class="bs" src="phone/bee1.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
@@ -200,27 +230,38 @@ section{position:relative;min-height:100vh;height:100vh;overflow:hidden}
    <div class="text">
      <div class="num reveal" aria-hidden="true">02</div>
      <h2 class="title reveal d1">Пчелопродукты<br>для дома</h2>
-     <p class="copy reveal d2">Прополис, воск и пыльца в маленьких баночках. Прайс и фасовка клиента подставляются в одну минуту.</p>
+     <p class="copy reveal d2">Прополис, пыльца и забрус с тех же пасек. Подарочный набор из трёх баночек собираем при вас.</p>
+     <ul class="prices reveal d3" aria-label="Цены на пчелопродукты">
+      <li><span>Прополис, настойка</span><b>2 500 ₸</b><small>30 мл</small></li>
+      <li><span>Пыльца</span><b>2 800 ₸</b><small>100 г</small></li>
+      <li><span>Забрус</span><b>3 200 ₸</b><small>150 г</small></li>
+      <li><span>Набор «Три мёда»</span><b>9 900 ₸</b><small>3 × 250 г</small></li>
+     </ul>
    </div>
    <img class="flower flower--iris" data-speed="-0.3" data-rot="10" src="assets/iris.webp" width="1024" height="1024" alt="" loading="lazy">
    <img class="bs" src="phone/bee2.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 
- <section class="s3" data-theme="light">
+ <section class="s3" id="visit" data-theme="light">
    <img class="flower flower--passion" data-speed="-0.2" data-rot="-10" src="assets/passion.webp" width="1024" height="1024" alt="" loading="lazy">
    <div class="text">
      <div class="num reveal" aria-hidden="true">03</div>
      <h2 class="title reveal d1">Заходите<br>за мёдом</h2>
-     <p class="copy reveal d2">Здесь будут адрес, часы работы и телефон магазина. Это демо-концепт: реальных контактов и цен на странице нет.</p>
+     <p class="copy reveal d2">Небольшой магазин-дегустация в Алматы: налейте ложку, выберите банку, заберите с собой.</p>
+     <dl class="info reveal d3">
+      <div><dt>Часы</dt><dd>Ежедневно 10:00-20:00</dd></div>
+      <div><dt>Доставка</dt><dd>По Алматы в день заказа, от 10 000 ₸ бесплатно</dd></div>
+      <div><dt>Заказ</dt><dd><a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%91%D0%B4" rel="noopener">WhatsApp +7 708 728 78 32</a></dd></div>
+     </dl>
    </div>
    <img class="bs" src="phone/bee3.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 
  <section class="foot" id="contact" data-theme="light">
-   <div class="cta"><h2 class="title reveal">Хотите такой же сайт для своего магазина?</h2><a class="join reveal d1" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Хочу такой сайт</a></div>
+   <div class="cta"><h2 class="title reveal">Банка мёда к вечеру,<br>в любой район города</h2><a class="join reveal d1" href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%91%D0%B4" rel="noopener"><i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></i>Заказать в WhatsApp</a></div>
    <div class="brand reveal"><strong>Нектар</strong><span>Магазин мёда, Алматы</span></div>
-   <div class="cols reveal d1"><div><a href="https://scut-studio.github.io/" rel="noopener">Scut Studio</a></div><div><a href="#top">Наверх</a></div></div>
-   <p class="demo">Демо-концепт Scut Studio, не официальный сайт магазина. Адрес, контакты и цены условные.</p>
+   <div class="cols reveal d1"><div><a href="#about">Мёд и цены</a><a href="#visit">Магазин</a></div><div><a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%91%D0%B4" rel="noopener">WhatsApp</a><a href="#top">Наверх</a></div></div>
+   <p class="demo">Демо-концепт <a href="https://scut-studio.github.io/" rel="noopener">Scut Studio</a>: магазин вымышленный. <a href="https://wa.me/77087287832?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82" rel="noopener">Хочу такой сайт</a></p>
    <img class="bs" src="phone/bee4.webp" width="720" height="1280" alt="" loading="lazy">
  </section>
 </main>

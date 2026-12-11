@@ -78,3 +78,6 @@ html.dk #phone{display:none}
 html.ph .demo-note{display:none}
 html.ph .p-hero .demo-top{position:absolute;left:16px;right:16px;bottom:8px;font-size:10.5px;color:rgba(243,230,218,.45);z-index:2}
 @media (prefers-reduced-motion:reduce){.p-row img,.p-prod .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* 2026-12-11: bigger tap targets in the phone menu */
+.p-nav ul a{display:block;padding:5px 0}

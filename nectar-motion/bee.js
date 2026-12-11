@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 
 /* Scroll-driven honeybee (desktop only). Assets: motionsites Honey Bee author assets, see ASSETS.md. */
-const BEE_GLB = 'assets/bee.glb', WING_TEX = 'assets/wing.png';
+const BEE_GLB = 'assets/bee.glb', WING_TEX = 'assets/wing.webp';
 const Q = new URLSearchParams(location.search), SNAP = Q.get('snap') === '1', REC = Q.get('rec') === '1' || SNAP;
 const DEG = Math.PI / 180, TAU = Math.PI * 2, LOOP = 6;
 /* in recorder mode every sin() rate is snapped to a whole number of cycles per loop so the clip loops seamlessly */
